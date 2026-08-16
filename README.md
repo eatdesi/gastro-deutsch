@@ -48,6 +48,29 @@ Every sentence has: **German** · **Gurmukhi pronunciation** · **Punjabi meanin
 
 ---
 
+## Live training / ਲਾਈਵ ਅਭਿਆਸ
+
+Three modes at the top of the page:
+ਪੰਨੇ ਦੇ ਉੱਪਰ ਤਿੰਨ ਢੰਗ:
+
+- **Lernen** — read the sentence, tap to mark it known.
+- **Üben** — the German is blurred; recall it first, then reveal.
+- **Rollenspiel** — 15 real scenes (table, phone, complaint, unclear caller). The guest speaks, you pick the answer, and you are told *why* it is right.
+
+On every sentence card:
+
+- **🔊 Hören** — the phone reads the sentence aloud in German, slowly.
+- **🎤 Sprechen** — say it yourself; the phone listens and scores your pronunciation 0–100%.
+
+The microphone works best in **Chrome on Android**. On iPhone the 🔊 button works everywhere,
+but 🎤 may be unavailable — that is a limit of the browser, not of the course.
+🎤 ਲਈ Android ਤੇ Chrome ਸਭ ਤੋਂ ਵਧੀਆ ਚੱਲਦਾ ਹੈ।
+
+No API key, no account, no cost. Everything runs inside the phone.
+ਕੋਈ Key ਨਹੀਂ, ਕੋਈ ਖਾਤਾ ਨਹੀਂ, ਕੋਈ ਖ਼ਰਚਾ ਨਹੀਂ।
+
+---
+
 ## Put it online / ਆਨਲਾਈਨ ਪਾਉਣਾ
 
 1. New repo on GitHub → name it `gastro-deutsch`, set it **Public**.

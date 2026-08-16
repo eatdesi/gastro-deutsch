@@ -126,6 +126,43 @@
   .reset:hover{color:var(--chili);border-color:var(--chili)}
   .sig{font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:18px;letter-spacing:.05em}
 
+
+  /* ── Ton & Mikrofon ─────────────────────────────────── */
+  .modes{flex-wrap:wrap}
+  .modes .mode{flex:1 1 30%;font-size:13.5px;padding:11px 4px}
+  .akt{display:flex;gap:8px;margin:12px 0 0;border-top:1px dashed var(--rule);padding-top:12px}
+  .ab{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;padding:10px 6px;cursor:pointer;
+    background:transparent;border:1px solid var(--rule);border-radius:2px;color:#5C5344;
+    font-family:var(--mono);font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;transition:.15s}
+  .ab:hover{border-color:var(--chili);color:var(--chili)}
+  .ab:focus-visible{outline:2px solid var(--chili);outline-offset:2px}
+  .ab.an{background:var(--chili);border-color:var(--chili);color:var(--paper)}
+  .ab[disabled]{opacity:.35;cursor:default}
+  .erg{margin:11px 0 0;padding:10px 12px;border-radius:2px;font-family:var(--gur);font-size:15.5px;line-height:1.45}
+  .erg.gut{background:#E6EFE3;color:#3C5936;border-left:3px solid var(--cardamom)}
+  .erg.mittel{background:#FAF0DC;color:#6E5520;border-left:3px solid var(--saffron)}
+  .erg.schlecht{background:#F8E4E0;color:#7E2C1E;border-left:3px solid var(--chili)}
+  .erg b{font-family:var(--mono);font-size:13px}
+
+  /* ── Rollenspiel ────────────────────────────────────── */
+  .szene{background:var(--ink-2);border:1px solid var(--ink-3);padding:18px;margin-bottom:16px}
+  .szene .ort{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--saffron);margin:0 0 12px}
+  .gast{background:var(--ink-3);padding:14px 16px;border-radius:2px 14px 14px 14px;margin:0 0 6px}
+  .gast .wer{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--cardamom);margin:0 0 6px}
+  .gast .txt{font-family:var(--display);font-weight:600;font-size:19px;line-height:1.3;margin:0;color:var(--paper)}
+  .gast .ue{font-family:var(--gur);font-size:15.5px;color:#9FB0A8;margin:8px 0 0}
+  .opts{display:flex;flex-direction:column;gap:9px;margin:16px 0 0}
+  .opt{text-align:left;padding:14px 15px;cursor:pointer;background:var(--paper);border:2px solid transparent;
+    border-radius:2px;color:var(--ink);font-family:var(--display);font-weight:600;font-size:16px;line-height:1.3;transition:.15s}
+  .opt:hover{border-color:var(--saffron)}
+  .opt:focus-visible{outline:2px solid var(--saffron);outline-offset:2px}
+  .opt.richtig{background:#DCEBD6;border-color:#5E8452}
+  .opt.falsch{background:#F3DAD5;border-color:var(--chili);opacity:.9}
+  .opt[disabled]{cursor:default}
+  .fb{margin:14px 0 0;padding:13px 15px;background:var(--ink-3);border-left:3px solid var(--saffron);font-family:var(--gur);font-size:16px;line-height:1.55;color:#D7E0DA}
+  .fb .en{font-family:var(--body);font-size:14.5px;font-style:italic;color:#93A69D;margin:7px 0 0;display:block}
+  .punkte{font-family:var(--mono);font-size:12.5px;color:var(--saffron);text-align:center;margin:0 0 14px;letter-spacing:.08em}
+
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -147,6 +184,7 @@
     <div class="modes">
       <button class="mode" id="mLern" aria-pressed="true">Lernen</button>
       <button class="mode" id="mUebe" aria-pressed="false">Üben</button>
+      <button class="mode" id="mRolle" aria-pressed="false">Rollenspiel</button>
     </div>
     <p class="modehint" id="modehint"></p>
   </header>
@@ -357,6 +395,20 @@ const T={
   pron:"ਬੋਲਣਾ", mean:"ਮਤਲਬ",
   prev:"← ਪਿੱਛੇ", next:"ਅੱਗੇ →",
   reset:"ਪ੍ਰਗਤੀ ਮਿਟਾਓ",
+  hoeren:"Hören", sprechen:"Sprechen",
+  hoert:"ਸੁਣ ਰਿਹਾ ਹਾਂ… ਹੁਣ ਬੋਲੋ",
+  sGut:"ਸ਼ਾਬਾਸ਼! ਬਹੁਤ ਵਧੀਆ ਬੋਲਿਆ।",
+  sMittel:"ਨੇੜੇ ਹੈ। ਪਹਿਲਾਂ 🔊 ਸੁਣੋ, ਫਿਰ ਦੁਬਾਰਾ ਬੋਲੋ।",
+  sSchlecht:"ਹਾਲੇ ਨਹੀਂ। 🔊 ਦਬਾ ਕੇ ਸੁਣੋ ਤੇ ਹੌਲੀ ਦੁਹਰਾਓ।",
+  gehoert:"ਸੁਣਾਈ ਦਿੱਤਾ",
+  keinMikro:"ਮਾਈਕ ਦੀ ਇਜਾਜ਼ਤ ਨਹੀਂ ਮਿਲੀ। ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਮਾਈਕ ਚਾਲੂ ਕਰੋ।",
+  nochmal:"ਸੁਣਾਈ ਨਹੀਂ ਦਿੱਤਾ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
+  keinChrome:"(🎤 ਲਈ Chrome ਵਰਤੋ)",
+  mRolle:"Rollenspiel",
+  rolleH:"ਗਾਹਕ ਕੁਝ ਕਹਿੰਦਾ ਹੈ — ਤੁਸੀਂ ਸਹੀ ਜਵਾਬ ਚੁਣੋ। ਹਰ ਜਵਾਬ ਦਾ ਕਾਰਨ ਵੀ ਦੱਸਿਆ ਜਾਵੇਗਾ।",
+  szene:"ਸੀਨ", gast:"ਗਾਹਕ", richtigZ:"ਸਹੀ",
+  naechste:"ਅਗਲਾ ਸੀਨ →", vonVorn:"ਮੁੜ ਸ਼ੁਰੂ ਤੋਂ ↻",
+
   rules:[
    "ਹਮੇਸ਼ਾ <b>„Sie“</b> ਬੋਲੋ, ਕਦੇ „du“ ਨਹੀਂ। ਗਾਹਕ ਨਾਲ „Sie“ = ਇੱਜ਼ਤ।",
    "ਹਰ ਵਾਕ ਵਿੱਚ <b>„bitte“</b> ਤੇ <b>„gerne“</b> ਪਾ ਦਿਓ। ਇਹੀ ਦੋਸਤਾਨਾ ਬਣਾਉਂਦਾ ਹੈ।",
@@ -374,6 +426,20 @@ const T={
   pron:"Say it like", mean:"Meaning",
   prev:"← Back", next:"Next →",
   reset:"Clear progress",
+  hoeren:"Listen", sprechen:"Speak",
+  hoert:"Listening… speak now",
+  sGut:"Well done! That was very close.",
+  sMittel:"Almost. Tap 🔊 first, then say it again.",
+  sSchlecht:"Not yet. Tap 🔊 to hear it and repeat slowly.",
+  gehoert:"heard",
+  keinMikro:"Microphone permission denied. Allow the mic in your browser.",
+  nochmal:"Nothing was heard. Please try again.",
+  keinChrome:"(use Chrome for 🎤)",
+  mRolle:"Role play",
+  rolleH:"A guest says something — you pick the right answer, and you are told why.",
+  szene:"Scene", gast:"Guest", richtigZ:"correct",
+  naechste:"Next scene →", vonVorn:"Start again ↻",
+
   rules:[
    "Always use <b>„Sie“</b>, never „du“. With guests, „Sie“ means respect.",
    "Put <b>„bitte“</b> and <b>„gerne“</b> into every sentence. That is what sounds friendly.",
@@ -382,9 +448,102 @@ const T={
   ]}
 };
 
+/* ══ ROLLENSPIEL ════════════════════════════════════════ */
+const SZENEN=[
+{o:"Am Tisch",g:"Guten Abend, haben Sie noch einen Tisch für zwei?",
+ gp:"ਸ਼ੁਭ ਸ਼ਾਮ, ਦੋ ਜਣਿਆਂ ਲਈ ਮੇਜ਼ ਹੈ?",
+ a:["Ja, natürlich. Bitte folgen Sie mir.","Nein, alles voll.","Moment, ich frage."],ok:0,
+ fp:"„Ja, natürlich“ ਨਾਲ ਸ਼ੁਰੂ ਕਰੋ ਤੇ ਸਿੱਧਾ ਮੇਜ਼ ਤੱਕ ਲੈ ਜਾਓ। ਸਿਰਫ਼ „Nein“ ਬਹੁਤ ਰੁੱਖਾ ਲੱਗਦਾ ਹੈ।",
+ fe:"Start with a yes and lead them to the table. A bare „Nein“ sounds harsh."},
+
+{o:"Am Tisch",g:"Ist das Curry sehr scharf?",
+ gp:"ਕੀ ਇਹ ਕਰੀ ਬਹੁਤ ਤਿੱਖੀ ਹੈ?",
+ a:["Ein bisschen.","Wie scharf darf es sein – mild, mittel oder scharf?","Ja, sehr scharf."],ok:1,
+ fp:"ਜਵਾਬ ਦੀ ਥਾਂ ਸਵਾਲ ਮੋੜੋ। ਫਿਰ ਗਾਹਕ ਆਪ ਚੁਣਦਾ ਹੈ ਤੇ ਕਦੇ ਸ਼ਿਕਾਇਤ ਨਹੀਂ ਆਉਂਦੀ।",
+ fe:"Turn it back into a question. Then the guest chooses and never complains later."},
+
+{o:"Am Tisch",g:"Ich habe eine Nussallergie. Geht das?",
+ gp:"ਮੈਨੂੰ ਗਿਰੀਆਂ ਦੀ ਐਲਰਜੀ ਹੈ। ਹੋ ਜਾਵੇਗਾ?",
+ a:["Kein Problem, das passt schon.","Ich glaube, da sind keine Nüsse drin.","Danke, dass Sie das sagen. Ich frage kurz in der Küche nach."],ok:2,
+ fp:"ਐਲਰਜੀ ਤੇ ਕਦੇ ਅੰਦਾਜ਼ਾ ਨਾ ਲਾਓ। „Ich glaube“ ਖ਼ਤਰਨਾਕ ਹੈ — ਹਮੇਸ਼ਾ ਰਸੋਈ ਤੋਂ ਪੁੱਛੋ। ਇਹ ਜਾਨ ਦਾ ਸਵਾਲ ਹੈ।",
+ fe:"Never guess with allergies. „I think“ is dangerous — always check with the kitchen. Lives depend on it."},
+
+{o:"Am Tisch",g:"Das Essen ist leider kalt.",
+ gp:"ਖਾਣਾ ਠੰਢਾ ਹੈ।",
+ a:["Das tut mir sehr leid. Ich bringe Ihnen sofort einen neuen Teller.","Das war aber heiß, als es rausging.","Wirklich? Bei den anderen war alles gut."],ok:0,
+ fp:"ਪਹਿਲਾਂ ਮਾਫ਼ੀ, ਫਿਰ ਹੱਲ। ਬਹਿਸ ਕਦੇ ਨਾ ਕਰੋ — ਭਾਵੇਂ ਗਾਹਕ ਗਲਤ ਹੋਵੇ।",
+ fe:"Apologise first, then fix it. Never argue, even when the guest is wrong."},
+
+{o:"Am Tisch",g:"Was können Sie denn empfehlen?",
+ gp:"ਤੁਸੀਂ ਕੀ ਸੁਝਾਓਗੇ?",
+ a:["Alles ist gut.","Das müssen Sie selbst wissen.","Unser Butter Chicken ist der Klassiker – mild und sehr aromatisch."],ok:2,
+ fp:"ਇੱਕ ਪੱਕੀ ਸਿਫ਼ਾਰਸ਼ ਦਿਓ ਤੇ ਨਾਲ ਦੱਸੋ ਕਿ ਕਿਹੋ ਜਿਹੀ ਹੈ। „Alles ist gut“ ਨਾਲ ਕੋਈ ਮਦਦ ਨਹੀਂ ਹੁੰਦੀ।",
+ fe:"Give one concrete recommendation and say what it tastes like. „Everything is good“ helps nobody."},
+
+{o:"Am Tisch",g:"Wir würden gern zahlen.",
+ gp:"ਅਸੀਂ ਬਿੱਲ ਦੇਣਾ ਚਾਹੁੰਦੇ ਹਾਂ।",
+ a:["Sehr gerne. Zahlen Sie zusammen oder getrennt?","Ok, warten Sie.","Wie viel wollen Sie zahlen?"],ok:0,
+ fp:"„Sehr gerne“ ਨਾਲ ਸ਼ੁਰੂ ਕਰੋ ਤੇ ਤੁਰੰਤ ਅਗਲਾ ਸਵਾਲ ਪੁੱਛੋ। ਦੋ ਕਦਮ ਇੱਕੋ ਵਾਕ ਵਿੱਚ।",
+ fe:"Open with „Sehr gerne“ and move straight to the next question. Two steps in one sentence."},
+
+{o:"Am Tisch",g:"Wir warten schon vierzig Minuten.",
+ gp:"ਅਸੀਂ ਚਾਲੀ ਮਿੰਟ ਤੋਂ ਉਡੀਕ ਰਹੇ ਹਾਂ।",
+ a:["Heute ist viel los.","Entschuldigen Sie bitte die Wartezeit. Ich schaue sofort in der Küche nach.","Die Küche ist langsam heute."],ok:1,
+ fp:"ਮਾਫ਼ੀ + ਤੁਰੰਤ ਕਾਰਵਾਈ। ਰਸੋਈ ਜਾਂ ਭੀੜ ਨੂੰ ਦੋਸ਼ ਨਾ ਦਿਓ — ਗਾਹਕ ਲਈ ਤੁਸੀਂ ਸਾਰੇ ਇੱਕ ਹੋ।",
+ fe:"Apologise and act. Do not blame the kitchen or the rush — to the guest you are all one team."},
+
+{o:"Am Telefon",g:"Guten Tag, ich möchte für Samstag einen Tisch für acht Personen reservieren.",
+ gp:"ਸ਼ਨੀਵਾਰ ਲਈ ਅੱਠ ਜਣਿਆਂ ਦਾ ਮੇਜ਼ ਬੁੱਕ ਕਰਨਾ ਹੈ।",
+ a:["Sehr gerne. Um wie viel Uhr, und auf welchen Namen?","Samstag ist schwierig.","Acht Personen ist viel."],ok:0,
+ fp:"ਹਾਂ ਕਹੋ ਤੇ ਲੋੜੀਂਦੀ ਜਾਣਕਾਰੀ ਮੰਗੋ: ਸਮਾਂ ਤੇ ਨਾਂ। ਵੱਡੀ ਬੁਕਿੰਗ ਚੰਗੀ ਖ਼ਬਰ ਹੈ, ਮੁਸ਼ਕਲ ਨਹੀਂ।",
+ fe:"Say yes and collect what you need: time and name. A big booking is good news, not a problem."},
+
+{o:"Am Telefon",g:"[ਗਾਹਕ ਬਹੁਤ ਤੇਜ਼ ਬੋਲਦਾ ਹੈ, ਕੁਝ ਸਮਝ ਨਹੀਂ ਆਇਆ]",
+ gp:"ਗਾਹਕ ਬਹੁਤ ਤੇਜ਼ ਬੋਲਿਆ — ਤੁਹਾਨੂੰ ਕੁਝ ਸਮਝ ਨਹੀਂ ਆਇਆ",
+ a:["Ja, ja, alles klar.","Entschuldigung, könnten Sie bitte etwas langsamer sprechen?","Was?"],ok:1,
+ fp:"ਸਭ ਤੋਂ ਵੱਡੀ ਗਲਤੀ ਹੈ „Ja, ja“ ਕਹਿ ਦੇਣਾ ਜਦ ਸਮਝ ਨਾ ਆਇਆ ਹੋਵੇ — ਓਥੋਂ ਗਲਤ ਆਰਡਰ ਸ਼ੁਰੂ ਹੁੰਦਾ ਹੈ। ਹੌਲੀ ਬੋਲਣ ਲਈ ਕਹਿਣਾ ਸ਼ਰਮ ਦੀ ਗੱਲ ਨਹੀਂ।",
+ fe:"The worst mistake is saying „ja, ja“ when you did not understand — that is where wrong orders begin. Asking someone to slow down is not embarrassing."},
+
+{o:"Am Telefon",g:"Ich hätte gern zweimal Chicken Tikka zum Liefern.",
+ gp:"ਦੋ ਚਿਕਨ ਟਿੱਕਾ ਡਿਲੀਵਰੀ ਲਈ ਚਾਹੀਦੇ ਨੇ।",
+ a:["Ok, kommt gleich.","Gerne. Wie ist Ihre Adresse – Straße, Hausnummer und Postleitzahl?","Wo wohnen Sie?"],ok:1,
+ fp:"ਪੂਰਾ ਪਤਾ ਇੱਕੋ ਵਾਰੀ ਮੰਗੋ। „Wo wohnen Sie?“ ਬਹੁਤ ਢਿੱਲਾ ਸਵਾਲ ਹੈ ਤੇ ਦੋ ਵਾਰ ਪੁੱਛਣਾ ਪੈਂਦਾ ਹੈ।",
+ fe:"Ask for the full address in one go. „Where do you live?“ is too vague and costs you a second question."},
+
+{o:"Am Telefon",g:"Machen Sie auch Catering für eine Firmenfeier mit sechzig Gästen?",
+ gp:"ਕੀ ਤੁਸੀਂ ਸੱਠ ਬੰਦਿਆਂ ਦੀ ਕੰਪਨੀ ਪਾਰਟੀ ਦਾ ਕੇਟਰਿੰਗ ਕਰਦੇ ਹੋ?",
+ a:["Nein, machen wir nicht.","Ja klar, kein Problem, was kostet schon.","Das bespricht der Betriebsleiter gerne mit Ihnen. Darf ich Ihren Namen und Ihre Nummer notieren?"],ok:2,
+ fp:"ਵੱਡਾ ਆਰਡਰ = ਵੱਡਾ ਪੈਸਾ। ਸਟਾਫ਼ ਨਾ ਹਾਂ ਕਹੇ ਨਾ ਨਾਂਹ — ਸਿਰਫ਼ ਨੰਬਰ ਲਵੇ ਤੇ ਤੁਹਾਡੇ ਤੱਕ ਪਹੁੰਚਾਵੇ। ਇਹ ਕਦੇ ਨਾ ਗੁਆਓ।",
+ fe:"A big order is big money. Staff should neither promise nor refuse — just take the number and pass it to you. Never lose these."},
+
+{o:"Am Telefon",g:"Wie viel kostet bei Ihnen ein Mittagsmenü für zwanzig Leute?",
+ gp:"ਵੀਹ ਬੰਦਿਆਂ ਦੇ ਦੁਪਹਿਰ ਦੇ ਖਾਣੇ ਦਾ ਕੀ ਭਾਅ ਹੈ?",
+ a:["Da bin ich mir nicht sicher – ich möchte Ihnen nichts Falsches sagen. Der Betriebsleiter ruft Sie in einer Stunde zurück.","Ungefähr zehn Euro, glaube ich.","Keine Ahnung."],ok:0,
+ fp:"ਪੈਸੇ ਦੀ ਗੱਲ ਵਿੱਚ ਅੰਦਾਜ਼ਾ ਕਦੇ ਨਹੀਂ। ਗਲਤ ਭਾਅ ਦੱਸ ਦਿੱਤਾ ਤਾਂ ਬਾਅਦ ਵਿੱਚ ਗਾਹਕ ਓਹੀ ਮੰਗੇਗਾ। ਵਾਪਸ ਫ਼ੋਨ ਦਾ ਵਾਅਦਾ ਕਰੋ।",
+ fe:"Never guess with prices. A wrong number will be held against you later. Promise a call back instead."},
+
+{o:"Am Telefon",g:"Haben Sie am Dienstag geöffnet?",
+ gp:"ਕੀ ਮੰਗਲਵਾਰ ਨੂੰ ਖੁੱਲ੍ਹਾ ਹੈ?",
+ a:["Nein.","Dienstags haben wir Ruhetag. Aber Mittwoch sind wir ab halb zwölf für Sie da.","Ich glaube nicht."],ok:1,
+ fp:"ਨਾਂਹ ਦੇ ਨਾਲ ਹਮੇਸ਼ਾ ਇੱਕ ਹਾਂ ਦਿਓ। ਗਾਹਕ ਹੱਥੋਂ ਨਾ ਜਾਵੇ, ਅਗਲੇ ਦਿਨ ਆ ਜਾਵੇ।",
+ fe:"Always pair a no with a yes. Do not lose the guest — move them to another day."},
+
+{o:"Am Telefon",g:"Ich habe letzte Woche eine Jacke bei Ihnen liegen lassen.",
+ gp:"ਪਿਛਲੇ ਹਫ਼ਤੇ ਮੇਰੀ ਜੈਕਟ ਤੁਹਾਡੇ ਕੋਲ ਰਹਿ ਗਈ ਸੀ।",
+ a:["Da weiß ich nichts von.","Einen Moment bitte, ich frage kurz nach.","Rufen Sie später an."],ok:1,
+ fp:"„ਮੈਨੂੰ ਨਹੀਂ ਪਤਾ“ ਗਾਹਕ ਨੂੰ ਖ਼ਾਲੀ ਛੱਡ ਦਿੰਦਾ ਹੈ। ਪਹਿਲਾਂ ਪੁੱਛਣ ਜਾਓ — ਭਾਵੇਂ ਜੈਕਟ ਨਾ ਵੀ ਮਿਲੇ।",
+ fe:"„I know nothing about it“ leaves the guest with nothing. Go and check first, even if the jacket is gone."},
+
+{o:"Am Telefon",g:"Suchen Sie noch Personal für die Küche?",
+ gp:"ਕੀ ਰਸੋਈ ਲਈ ਬੰਦਾ ਚਾਹੀਦਾ ਹੈ?",
+ a:["Das entscheidet der Betriebsleiter. Darf ich Ihren Namen und Ihre Nummer notieren? Er meldet sich bei Ihnen.","Nein, wir haben genug Leute.","Kommen Sie einfach vorbei."],ok:0,
+ fp:"ਨੌਕਰੀ ਦੇ ਸਵਾਲ ਹਮੇਸ਼ਾ ਤੁਹਾਡੇ ਤੱਕ ਆਉਣ। ਸਟਾਫ਼ ਆਪ ਨਾਂਹ ਨਾ ਕਰੇ — ਸ਼ਾਇਦ ਓਹੀ ਬੰਦਾ ਤੁਹਾਨੂੰ ਚਾਹੀਦਾ ਹੋਵੇ।",
+ fe:"Job enquiries always come to you. Staff should not refuse — that caller might be exactly who you need."}
+];
+
 /* ══ LOGIK ══════════════════════════════════════════════ */
 const KEY="gastro-deutsch-v2";
-let done={},aktiv=0,modus="lernen",L="pa";
+let done={},aktiv=0,modus="lernen",L="pa",rIdx=0,rPunkte=0,rGespielt=0;
 const $=s=>document.querySelector(s);
 const gesamt=KURS.reduce((n,k)=>n+k.s.length,0);
 
@@ -394,19 +553,93 @@ const store={
  clear(){try{localStorage.removeItem(KEY)}catch(e){}}
 };
 
-/* Startindex jedes Kapitels → für Tag-Berechnung (5 pro Tag) */
 const start=[];KURS.reduce((n,k,i)=>{start[i]=n;return n+k.s.length},0);
-
 function fertig(k){return k.s.filter((_,i)=>done[k.id+"-"+i]).length}
 function gur(el,on){el.classList.toggle("g",on)}
 
+/* ── Sprachausgabe: das Handy spricht Deutsch ───────── */
+const kannSprechen=("speechSynthesis" in window);
+let stimme=null;
+function stimmeWaehlen(){
+ if(!kannSprechen)return;
+ const alle=speechSynthesis.getVoices().filter(v=>v.lang&&v.lang.toLowerCase().indexOf("de")===0);
+ stimme=alle.find(v=>v.localService)||alle[0]||null;
+}
+if(kannSprechen){stimmeWaehlen();speechSynthesis.onvoiceschanged=stimmeWaehlen}
+function sprich(text,btn){
+ if(!kannSprechen)return;
+ speechSynthesis.cancel();
+ const u=new SpeechSynthesisUtterance(text);
+ u.lang="de-DE";if(stimme)u.voice=stimme;u.rate=.8;u.pitch=1;
+ if(btn){btn.classList.add("an");
+  const aus=()=>btn.classList.remove("an");
+  u.onend=aus;u.onerror=aus}
+ speechSynthesis.speak(u);
+}
+
+/* ── Spracherkennung: Aussprache prüfen ─────────────── */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const kannHoeren=!!SR;
+function norm(t){
+ return t.toLowerCase()
+  .replace(/[.,!?;:\u2013\u2014\u2026\u201e\u201c\u2019'"()\-]/g," ")
+  .replace(/\u00df/g,"ss")
+  .replace(/\s+/g," ").trim();
+}
+function lev(a,b){
+ const m=a.length,n=b.length;if(!m)return n;if(!n)return m;
+ let v0=new Array(n+1),v1=new Array(n+1);
+ for(let j=0;j<=n;j++)v0[j]=j;
+ for(let i=0;i<m;i++){
+  v1[0]=i+1;
+  for(let j=0;j<n;j++){
+   const c=a[i]===b[j]?0:1;
+   v1[j+1]=Math.min(v1[j]+1,v0[j+1]+1,v0[j]+c);
+  }
+  const t=v0;v0=v1;v1=t;
+ }
+ return v0[n];
+}
+function punkte(gesagt,ziel){
+ const a=norm(gesagt),b=norm(ziel);
+ if(!a||!b)return 0;
+ return Math.max(0,Math.round((1-lev(a,b)/Math.max(a.length,b.length))*100));
+}
+function hoereZu(ziel,btn,box){
+ if(!kannHoeren)return;
+ const r=new SR();
+ r.lang="de-DE";r.interimResults=false;r.maxAlternatives=3;
+ btn.classList.add("an");btn.disabled=true;
+ box.className="erg mittel";box.textContent=T[L].hoert;
+ r.onresult=e=>{
+  let best=0,txt="";
+  for(let i=0;i<e.results[0].length;i++){
+   const p=punkte(e.results[0][i].transcript,ziel);
+   if(p>best){best=p;txt=e.results[0][i].transcript}
+  }
+  const t=T[L];
+  box.className="erg "+(best>=80?"gut":best>=55?"mittel":"schlecht");
+  box.innerHTML="<b>"+best+"%</b> \u00b7 "+(best>=80?t.sGut:best>=55?t.sMittel:t.sSchlecht)+
+   '<br><span style="opacity:.75">'+t.gehoert+": "+txt+"</span>";
+ };
+ r.onerror=e=>{
+  box.className="erg schlecht";
+  box.textContent=(e.error==="not-allowed"||e.error==="service-not-allowed")?T[L].keinMikro:T[L].nochmal;
+ };
+ r.onend=()=>{btn.classList.remove("an");btn.disabled=false};
+ try{r.start()}catch(e){btn.classList.remove("an");btn.disabled=false}
+}
+
+/* ── Zeichnen ───────────────────────────────────────── */
 function chipsZeichnen(){
  const c=$("#chips");c.innerHTML="";
+ c.style.display=(modus==="rolle")?"none":"flex";
+ if(modus==="rolle")return;
  KURS.forEach((k,i)=>{
   const b=document.createElement("button");
   b.className="chip";b.setAttribute("aria-pressed",i===aktiv);
   const f=fertig(k);
-  b.innerHTML=k.chip+(f===k.s.length?' <span class="dot">✓</span>':' <span class="dot">'+f+'/'+k.s.length+'</span>');
+  b.innerHTML=k.chip+(f===k.s.length?' <span class="dot">\u2713</span>':' <span class="dot">'+f+"/"+k.s.length+"</span>");
   b.onclick=()=>{aktiv=i;zeichnen();window.scrollTo({top:0,behavior:"smooth"})};
   c.appendChild(b);
  });
@@ -418,71 +651,168 @@ function meterZeichnen(){
  $("#num").textContent=n+" / "+gesamt;
 }
 
+function bonBauen(k,i,nr){
+ const t=T[L],z=k.s[i],key=k.id+"-"+i,ist=!!done[key];
+ const d=document.createElement("div");
+ d.className="bon"+(ist?" done":"")+(modus==="uebe"?" uebe":"");
+ d.setAttribute("role","button");d.tabIndex=0;
+ d.style.animationDelay=(i*32)+"ms";
+ d.innerHTML=
+  '<div class="bon-top"><span>'+String(nr).padStart(2,"0")+"</span>"+
+  '<span class="stamp">'+(ist?t.done:t.offen)+"</span></div>"+
+  '<p class="de">'+z[0]+"</p>"+
+  '<p class="pron">'+z[1]+"</p>"+
+  '<div class="mean"><span class="tag">'+t.mean+'</span>'+
+  '<p class="pa">'+z[2]+"</p>"+
+  '<p class="en">'+z[3]+"</p></div>"+
+  (modus==="uebe"?'<p class="tipp">'+t.tipp+"</p>":"");
+
+ const akt=document.createElement("div");akt.className="akt";
+ const bH=document.createElement("button");
+ bH.className="ab";bH.innerHTML="\ud83d\udd0a "+t.hoeren;
+ bH.disabled=!kannSprechen;
+ akt.appendChild(bH);
+ const bM=document.createElement("button");
+ bM.className="ab";bM.innerHTML="\ud83c\udfa4 "+t.sprechen;
+ bM.disabled=!kannHoeren;
+ akt.appendChild(bM);
+ d.appendChild(akt);
+
+ const box=document.createElement("div");box.className="erg";box.style.display="none";
+ d.appendChild(box);
+
+ bH.onclick=e=>{e.stopPropagation();
+  if(d.classList.contains("uebe"))d.classList.add("offen");
+  sprich(z[0],bH)};
+ bM.onclick=e=>{e.stopPropagation();box.style.display="block";hoereZu(z[0],bM,box)};
+
+ const um=()=>{
+  if(modus==="uebe"&&!d.classList.contains("offen")){
+   d.classList.add("offen");
+   const p=d.querySelector(".tipp");if(p)p.textContent=t.tipp2;
+   return;
+  }
+  done[key]=!done[key];store.set(done);zeichnen();
+ };
+ d.onclick=um;
+ d.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();um()}};
+ return d;
+}
+
 function kapitelZeichnen(){
  const k=KURS[aktiv],t=T[L],main=$("#main");
  main.innerHTML="";
-
- const tag1=Math.floor(start[aktiv]/5)+1, tag2=Math.floor((start[aktiv]+k.s.length-1)/5)+1;
+ const t1=Math.floor(start[aktiv]/5)+1,t2=Math.floor((start[aktiv]+k.s.length-1)/5)+1;
  const kop=document.createElement("div");kop.className="kap";
- kop.innerHTML='<p class="kaptag">'+t.tag+" "+tag1+(tag2>tag1?"–"+tag2:"")+" · "+k.s.length+" "+t.satz+'</p>'+
+ kop.innerHTML='<p class="kaptag">'+t.tag+" "+t1+(t2>t1?"\u2013"+t2:"")+" \u00b7 "+k.s.length+" "+t.satz+"</p>"+
   "<h2>"+k.de+"</h2>"+
   '<p class="sub'+(L==="pa"?" g":"")+'">'+(L==="pa"?k.pa:k.en)+"</p>";
  main.appendChild(kop);
-
  const m=document.createElement("div");
  m.className="merk"+(L==="pa"?" g":"");
- m.innerHTML="<b>Merke — </b>"+(L==="pa"?k.mpa:k.men);
+ m.innerHTML="<b>Merke \u2014 </b>"+(L==="pa"?k.mpa:k.men);
  main.appendChild(m);
-
- k.s.forEach((z,i)=>{
-  const key=k.id+"-"+i,ist=!!done[key];
-  const b=document.createElement("button");
-  b.className="bon"+(ist?" done":"")+(modus==="uebe"?" uebe":"");
-  b.style.animationDelay=(i*32)+"ms";
-  b.innerHTML=
-   '<div class="bon-top"><span>'+String(start[aktiv]+i+1).padStart(2,"0")+"</span>"+
-   '<span class="stamp">'+(ist?t.done:t.offen)+"</span></div>"+
-   '<p class="de">'+z[0]+"</p>"+
-   '<p class="pron">'+z[1]+"</p>"+
-   '<div class="mean"><span class="tag">'+t.mean+'</span>'+
-   '<p class="pa">'+z[2]+"</p>"+
-   '<p class="en">'+z[3]+"</p></div>"+
-   (modus==="uebe"?'<p class="tipp">'+t.tipp+"</p>":"");
-  b.onclick=()=>{
-   if(modus==="uebe"&&!b.classList.contains("offen")){
-    b.classList.add("offen");
-    const p=b.querySelector(".tipp");if(p)p.textContent=t.tipp2;
-    return;
-   }
-   done[key]=!done[key];store.set(done);zeichnen();
-  };
-  main.appendChild(b);
- });
-
+ k.s.forEach((_,i)=>main.appendChild(bonBauen(k,i,start[aktiv]+i+1)));
  $("#prev").disabled=aktiv===0;
  $("#next").disabled=aktiv===KURS.length-1;
  $("#prev").textContent=t.prev;
  $("#next").textContent=t.next;
 }
 
+function rolleZeichnen(){
+ const t=T[L],main=$("#main"),sz=SZENEN[rIdx];
+ main.innerHTML="";
+ const p=document.createElement("p");p.className="punkte";
+ p.textContent=t.szene+" "+(rIdx+1)+" / "+SZENEN.length+"   \u00b7   "+t.richtigZ+": "+rPunkte+"/"+rGespielt;
+ main.appendChild(p);
+
+ const s=document.createElement("div");s.className="szene";
+ s.innerHTML='<p class="ort">'+sz.o+"</p>"+
+  '<div class="gast"><p class="wer">'+t.gast+'</p><p class="txt">'+sz.g+'</p>'+
+  '<p class="ue">'+sz.gp+"</p></div>";
+
+ const hoer=document.createElement("button");
+ hoer.className="ab";hoer.style.marginTop="12px";hoer.innerHTML="\ud83d\udd0a "+t.hoeren;
+ hoer.disabled=!kannSprechen||sz.g.indexOf("[")===0;
+ hoer.onclick=()=>sprich(sz.g,hoer);
+ s.appendChild(hoer);
+
+ const opts=document.createElement("div");opts.className="opts";
+ const fb=document.createElement("div");
+
+ sz.a.forEach((txt,i)=>{
+  const b=document.createElement("button");
+  b.className="opt";b.textContent=txt;
+  b.onclick=()=>{
+   if(opts.dataset.fertig)return;
+   opts.dataset.fertig="1";
+   rGespielt++;
+   if(i===sz.ok)rPunkte++;
+   Array.from(opts.children).forEach((c,j)=>{
+    c.disabled=true;
+    if(j===sz.ok)c.classList.add("richtig");
+    else if(j===i)c.classList.add("falsch");
+   });
+   fb.className="fb";
+   fb.innerHTML=(L==="pa"?sz.fp:sz.fe)+'<span class="en">'+(L==="pa"?sz.fe:sz.fp)+"</span>";
+   if(i===sz.ok)sprich(txt,null);
+   p.textContent=t.szene+" "+(rIdx+1)+" / "+SZENEN.length+"   \u00b7   "+t.richtigZ+": "+rPunkte+"/"+rGespielt;
+   weiter.style.display="block";
+  };
+  opts.appendChild(b);
+ });
+ s.appendChild(opts);s.appendChild(fb);
+ main.appendChild(s);
+
+ const weiter=document.createElement("button");
+ weiter.className="navbtn";weiter.style.width="100%";weiter.style.display="none";
+ weiter.textContent=(rIdx<SZENEN.length-1)?t.naechste:t.vonVorn;
+ weiter.onclick=()=>{
+  rIdx=(rIdx<SZENEN.length-1)?rIdx+1:0;
+  if(rIdx===0){rPunkte=0;rGespielt=0}
+  rolleZeichnen();window.scrollTo({top:0,behavior:"smooth"});
+ };
+ main.appendChild(weiter);
+
+ $("#prev").disabled=true;$("#next").disabled=true;
+ $("#prev").textContent=t.prev;$("#next").textContent=t.next;
+}
+
 function textZeichnen(){
  const t=T[L];
  const lede=$("#lede");lede.innerHTML=t.lede;gur(lede,L==="pa");
- const mh=$("#modehint");mh.innerHTML=(modus==="lernen"?t.lern:t.uebe);gur(mh,L==="pa");
+ const mh=$("#modehint");
+ mh.innerHTML=(modus==="lernen"?t.lern:modus==="uebe"?t.uebe:t.rolleH)+
+  ((!kannHoeren&&modus!=="rolle")?" "+t.keinChrome:"");
+ gur(mh,L==="pa");
+ $("#mRolle").textContent=t.mRolle;
  const f=$("#foot");
  f.className=(L==="pa"?"g":"");
  f.innerHTML=t.rules.map((r,i)=>'<p class="rule" data-n="0'+(i+1)+'">'+r+"</p>").join("")+
   '<button class="reset" id="reset">'+t.reset+"</button>"+
-  '<p class="sig">eatDeSi · Bad Wildungen — Team Kurs</p>';
+  '<p class="sig">eatDeSi \u00b7 Bad Wildungen \u2014 Team Kurs</p>';
  $("#reset").onclick=()=>{done={};store.clear();zeichnen()};
+ document.querySelector(".navbtns").style.display=(modus==="rolle")?"none":"flex";
 }
 
-function zeichnen(){textZeichnen();chipsZeichnen();meterZeichnen();kapitelZeichnen()}
+function zeichnen(){
+ textZeichnen();chipsZeichnen();meterZeichnen();
+ if(modus==="rolle")rolleZeichnen();else kapitelZeichnen();
+}
+
+function modusSetzen(m){
+ modus=m;
+ [["lernen","#mLern"],["uebe","#mUebe"],["rolle","#mRolle"]].forEach(([n,id])=>
+  $(id).setAttribute("aria-pressed",n===m));
+ if(kannSprechen)speechSynthesis.cancel();
+ zeichnen();window.scrollTo({top:0,behavior:"smooth"});
+}
 
 $("#lPa").onclick=()=>{L="pa";$("#lPa").setAttribute("aria-pressed",true);$("#lEn").setAttribute("aria-pressed",false);zeichnen()};
 $("#lEn").onclick=()=>{L="en";$("#lEn").setAttribute("aria-pressed",true);$("#lPa").setAttribute("aria-pressed",false);zeichnen()};
-$("#mLern").onclick=()=>{modus="lernen";$("#mLern").setAttribute("aria-pressed",true);$("#mUebe").setAttribute("aria-pressed",false);zeichnen()};
-$("#mUebe").onclick=()=>{modus="uebe";$("#mUebe").setAttribute("aria-pressed",true);$("#mLern").setAttribute("aria-pressed",false);zeichnen()};
+$("#mLern").onclick=()=>modusSetzen("lernen");
+$("#mUebe").onclick=()=>modusSetzen("uebe");
+$("#mRolle").onclick=()=>modusSetzen("rolle");
 $("#prev").onclick=()=>{if(aktiv>0){aktiv--;zeichnen();window.scrollTo({top:0,behavior:"smooth"})}};
 $("#next").onclick=()=>{if(aktiv<KURS.length-1){aktiv++;zeichnen();window.scrollTo({top:0,behavior:"smooth"})}};
 
