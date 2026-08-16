@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Gastro-Deutsch · eatDeSi Team Kurs</title>
+<meta name="description" content="German for restaurant staff — 80 sentences with Gurmukhi pronunciation, Punjabi and English meaning.">
+<meta name="theme-color" content="#16211D">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Courier+Prime:wght@400;700&family=Noto+Sans+Gurmukhi:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#16211D; --ink-2:#1E2C27; --ink-3:#2A3A34;
+    --paper:#FBF6EC; --paper-2:#F1E8D7; --rule:#DCCFB8;
+    --saffron:#E9A13B; --chili:#C4402C; --cardamom:#93AE8C;
+    --muted:#7E8D86; --paper-muted:#8C8069;
+    --display:'Bricolage Grotesque','Helvetica Neue',Arial,sans-serif;
+    --body:'Source Serif 4',Georgia,serif;
+    --mono:'Courier Prime',ui-monospace,'Courier New',monospace;
+    --gur:'Noto Sans Gurmukhi','Nirmala UI','Raavi',sans-serif;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--ink);color:var(--paper);
+    font-family:var(--body);font-size:17px;line-height:1.5;
+    padding-bottom:env(safe-area-inset-bottom);
+    background-image:
+      radial-gradient(circle at 12% 6%,rgba(233,161,59,.07),transparent 45%),
+      radial-gradient(circle at 88% 3%,rgba(196,64,44,.06),transparent 40%);
+  }
+  .g{font-family:var(--gur)}
+  .wrap{max-width:660px;margin:0 auto;padding:0 16px 70px}
+
+  header{padding:32px 0 14px}
+  .eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--saffron);margin:0 0 12px}
+  h1{font-family:var(--display);font-weight:800;font-size:clamp(38px,11vw,58px);line-height:.94;letter-spacing:-.025em;margin:0 0 14px}
+  h1 em{font-style:normal;color:var(--saffron)}
+  .lede{color:#C7D2CB;font-size:16px;margin:0 0 20px;max-width:46ch}
+  .lede b{color:var(--paper);font-weight:600}
+
+  .langbar{display:flex;gap:8px;margin:0 0 18px}
+  .lang{flex:1;padding:10px 8px;border-radius:2px;cursor:pointer;font-size:14px;
+    background:transparent;color:#A8B7B0;border:1px solid var(--ink-3);
+    font-family:var(--display);font-weight:600;transition:.18s}
+  .lang.g{font-family:var(--gur);font-weight:600}
+  .lang[aria-pressed="true"]{background:var(--cardamom);color:var(--ink);border-color:var(--cardamom)}
+  .lang:focus-visible{outline:2px solid var(--saffron);outline-offset:2px}
+
+  .meter{display:flex;align-items:center;gap:12px;border-top:1px solid var(--ink-3);border-bottom:1px solid var(--ink-3);padding:13px 0}
+  .meter-track{flex:1;height:7px;background:var(--ink-3);border-radius:99px;overflow:hidden}
+  .meter-fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--cardamom),var(--saffron));transition:width .45s cubic-bezier(.4,0,.2,1)}
+  .meter-num{font-family:var(--mono);font-size:13px;color:var(--saffron);white-space:nowrap}
+
+  .modes{display:flex;gap:8px;margin:16px 0 2px}
+  .mode{flex:1;font-family:var(--display);font-weight:600;font-size:14px;padding:11px 8px;border-radius:2px;cursor:pointer;
+    background:transparent;color:#A8B7B0;border:1px solid var(--ink-3);transition:.18s}
+  .mode[aria-pressed="true"]{background:var(--saffron);color:var(--ink);border-color:var(--saffron)}
+  .mode:focus-visible{outline:2px solid var(--cardamom);outline-offset:2px}
+  .modehint{font-family:var(--mono);font-size:11.5px;color:var(--muted);margin:9px 0 0;letter-spacing:.03em}
+  .modehint.g{font-family:var(--gur);font-size:13px;letter-spacing:0}
+
+  .chips{display:flex;gap:7px;overflow-x:auto;padding:14px 16px 16px;margin:0 -16px;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:0 0 auto;font-family:var(--mono);font-size:12.5px;letter-spacing:.04em;padding:9px 14px;border-radius:99px;
+    cursor:pointer;white-space:nowrap;background:var(--ink-2);color:#A8B7B0;border:1px solid var(--ink-3);transition:.18s}
+  .chip[aria-pressed="true"]{background:var(--paper);color:var(--ink);border-color:var(--paper);font-weight:700}
+  .chip:focus-visible{outline:2px solid var(--saffron);outline-offset:2px}
+  .chip .dot{color:var(--cardamom)}
+  .chip[aria-pressed="true"] .dot{color:var(--chili)}
+
+  .kap{margin:6px 0 14px}
+  .kaptag{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--saffron);margin:0 0 7px}
+  .kap h2{font-family:var(--display);font-weight:800;font-size:25px;letter-spacing:-.015em;margin:0 0 5px}
+  .kap .sub{margin:0;color:var(--cardamom);font-size:16px}
+  .kap .sub.g{font-family:var(--gur);font-size:17px}
+
+  .merk{border-left:3px solid var(--saffron);background:var(--ink-2);padding:14px 16px;margin:0 0 20px;font-size:15.5px;color:#D7E0DA}
+  .merk.g{font-family:var(--gur);font-size:17px;line-height:1.6}
+  .merk b{color:var(--saffron);font-weight:600}
+
+  /* ── der Bon ── */
+  .bon{position:relative;background:var(--paper);color:var(--ink);padding:20px 18px 17px;margin-bottom:14px;
+    cursor:pointer;border:0;width:100%;text-align:left;display:block;font-family:inherit;font-size:inherit;
+    animation:slip .3s cubic-bezier(.2,.7,.3,1) backwards;transition:transform .16s}
+  .bon::before,.bon::after{content:"";position:absolute;left:0;right:0;height:6px;
+    background-image:radial-gradient(circle at 5px 0,var(--ink) 4.6px,transparent 5px);background-size:10px 6px;background-repeat:repeat-x}
+  .bon::before{top:0}
+  .bon::after{bottom:0;transform:scaleY(-1)}
+  .bon:active{transform:scale(.985)}
+  .bon:focus-visible{outline:3px solid var(--saffron);outline-offset:3px}
+  @keyframes slip{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+  .bon-top{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--mono);font-size:10.5px;
+    letter-spacing:.14em;text-transform:uppercase;color:var(--paper-muted);border-bottom:1px dashed var(--rule);padding-bottom:8px;margin-bottom:12px}
+  .de{font-family:var(--display);font-weight:600;font-size:21px;line-height:1.22;letter-spacing:-.012em;margin:0 0 9px}
+  .pron{font-family:var(--gur);font-size:17px;line-height:1.45;color:var(--chili);margin:0 0 12px}
+  .mean{border-top:1px dashed var(--rule);padding-top:11px;margin:0}
+  .mean .pa{font-family:var(--gur);font-size:17.5px;line-height:1.5;color:#33403A;margin:0 0 7px}
+  .mean .en{font-size:15px;line-height:1.4;color:#7A7060;margin:0;font-style:italic}
+  .tag{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--paper-muted);display:block;margin-bottom:4px}
+
+  .bon.done{background:var(--paper-2)}
+  .bon.done .de{color:#5C6A62}
+  .stamp{font-family:var(--mono);font-weight:700;font-size:10.5px;letter-spacing:.14em;color:var(--cardamom)}
+  .bon.done .stamp{color:var(--chili)}
+
+  .bon.uebe .de,.bon.uebe .pron{filter:blur(7px);user-select:none;transition:filter .2s}
+  .bon.uebe.offen .de,.bon.uebe.offen .pron{filter:none}
+  .tipp{font-family:var(--mono);font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--paper-muted);margin:10px 0 0}
+
+  .navbtns{display:flex;gap:8px;margin:22px 0 0}
+  .navbtn{flex:1;padding:13px 10px;border-radius:2px;cursor:pointer;background:var(--ink-2);color:#C7D2CB;
+    border:1px solid var(--ink-3);font-family:var(--display);font-weight:600;font-size:14px;transition:.18s}
+  .navbtn:hover:not(:disabled){border-color:var(--saffron);color:var(--saffron)}
+  .navbtn:disabled{opacity:.3;cursor:default}
+
+  footer{border-top:1px solid var(--ink-3);margin-top:34px;padding:20px 0 0;font-size:15px;color:#B3C0B9}
+  footer .rule{margin:0 0 11px;padding-left:26px;position:relative}
+  footer .rule::before{content:attr(data-n);position:absolute;left:0;top:1px;font-family:var(--mono);font-size:11px;color:var(--saffron)}
+  footer .rule b{color:var(--paper)}
+  footer.g .rule{font-family:var(--gur);font-size:16.5px;line-height:1.6}
+  .reset{background:none;border:1px solid var(--ink-3);color:var(--muted);font-family:var(--mono);font-size:11px;
+    letter-spacing:.1em;text-transform:uppercase;padding:8px 13px;margin-top:16px;cursor:pointer;border-radius:2px}
+  .reset:hover{color:var(--chili);border-color:var(--chili)}
+  .sig{font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:18px;letter-spacing:.05em}
+
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <p class="eyebrow">eatDeSi · Team Kurs · 102 Sätze</p>
+    <h1>Gastro-<br><em>Deutsch</em></h1>
+    <p class="lede" id="lede"></p>
+    <div class="langbar">
+      <button class="lang g" id="lPa" aria-pressed="true">ਪੰਜਾਬੀ</button>
+      <button class="lang" id="lEn" aria-pressed="false">English</button>
+    </div>
+    <div class="meter">
+      <div class="meter-track"><div class="meter-fill" id="fill"></div></div>
+      <div class="meter-num" id="num">0 / 102</div>
+    </div>
+    <div class="modes">
+      <button class="mode" id="mLern" aria-pressed="true">Lernen</button>
+      <button class="mode" id="mUebe" aria-pressed="false">Üben</button>
+    </div>
+    <p class="modehint" id="modehint"></p>
+  </header>
+
+  <nav class="chips" id="chips" aria-label="Kapitel"></nav>
+  <main id="main"></main>
+  <div class="navbtns">
+    <button class="navbtn" id="prev">← Zurück</button>
+    <button class="navbtn" id="next">Weiter →</button>
+  </div>
+
+  <footer id="foot"></footer>
+</div>
+
+<script>
+/* ══ DATEN ══════════════════════════════════════════════ */
+const KURS=[
+{id:"k1",chip:"01 Begrüßen",de:"Begrüßen & Platz anbieten",
+ pa:"ਸਵਾਗਤ ਕਰਨਾ ਤੇ ਮੇਜ਼ ਤੇ ਬਿਠਾਉਣਾ",en:"Welcoming & seating guests",
+ mpa:"ਪਹਿਲੇ ੧੦ ਸਕਿੰਟ ਸਭ ਕੁਝ ਤੈਅ ਕਰ ਦਿੰਦੇ ਨੇ। ਮੁਸਕਰਾ ਕੇ, ਅੱਖਾਂ ਵਿੱਚ ਵੇਖ ਕੇ ਬੋਲੋ।",
+ men:"The first 10 seconds decide everything. Smile and make eye contact.",
+ s:[
+ ["Herzlich willkommen!","ਹੈਰਤਸ-ਲਿਖ਼ ਵਿਲ-ਕੋਮਨ","ਜੀ ਆਇਆਂ ਨੂੰ!","A warm welcome!"],
+ ["Guten Tag, schön dass Sie da sind!","ਗੂਟਨ ਟਾਕ, ਸ਼ੌਨ ਦਾਸ ਜ਼ੀ ਦਾ ਜ਼ਿੰਟ","ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ, ਚੰਗਾ ਲੱਗਿਆ ਤੁਸੀਂ ਆਏ!","Good day, glad you are here!"],
+ ["Haben Sie reserviert?","ਹਾਬਨ ਜ਼ੀ ਰੇ-ਜ਼ੈਰ-ਵੀਅਰਟ","ਕੀ ਤੁਹਾਡੀ ਬੁਕਿੰਗ ਹੈ?","Do you have a reservation?"],
+ ["Für wie viele Personen?","ਫ਼ਿਊਰ ਵੀ ਫ਼ੀਲੇ ਪੈਰ-ਜ਼ੋ-ਨਨ","ਕਿੰਨੇ ਜਣੇ ਨੇ ਜੀ?","For how many people?"],
+ ["Möchten Sie drinnen oder draußen sitzen?","ਮੋਖ਼ਤਨ ਜ਼ੀ ਦ੍ਰਿੰਨਨ ਓਡਰ ਦ੍ਰਾਊਸਨ ਜ਼ਿਤਸਨ","ਅੰਦਰ ਬੈਠੋਗੇ ਜਾਂ ਬਾਹਰ?","Would you like to sit inside or outside?"],
+ ["Bitte folgen Sie mir.","ਬਿੱਟੇ ਫ਼ੋਲਗਨ ਜ਼ੀ ਮੀਅਰ","ਮੇਰੇ ਨਾਲ ਆਓ ਜੀ।","Please follow me."],
+ ["Ist dieser Tisch in Ordnung?","ਇਸਟ ਦੀਜ਼ਰ ਟਿਸ਼ ਇਨ ਓਰਡ-ਨੁੰਗ","ਇਹ ਮੇਜ਼ ਠੀਕ ਹੈ ਜੀ?","Is this table alright?"],
+ ["Einen Moment bitte, ich komme sofort.","ਆਈਨਨ ਮੋ-ਮੈਂਟ ਬਿੱਟੇ, ਇਖ਼ ਕੋਮੇ ਜ਼ੋ-ਫ਼ੋਰਟ","ਇੱਕ ਮਿੰਟ ਜੀ, ਮੈਂ ਹੁਣੇ ਆਇਆ।","One moment please, I am coming right away."],
+ ["Hier ist die Speisekarte.","ਹੀਅਰ ਇਸਟ ਦੀ ਸ਼ਪਾਈਜ਼ੇ-ਕਾਰਟੇ","ਇਹ ਲਓ ਮੀਨੂ ਜੀ।","Here is the menu."]
+]},
+
+{id:"k2",chip:"02 Bestellung",de:"Bestellung aufnehmen",
+ pa:"ਆਰਡਰ ਲੈਣ ਦਾ ਤਰੀਕਾ",en:"Taking the order",
+ mpa:"ਆਰਡਰ ਹਮੇਸ਼ਾ ਦੁਹਰਾ ਕੇ ਸੁਣਾਓ — ਗਲਤੀ ਨਹੀਂ ਹੁੰਦੀ ਤੇ ਗਾਹਕ ਨੂੰ ਭਰੋਸਾ ਬਣਦਾ ਹੈ।",
+ men:"Always repeat the order back. It prevents mistakes and builds trust.",
+ s:[
+ ["Was darf ich Ihnen bringen?","ਵਾਸ ਦਾਰਫ਼ ਇਖ਼ ਈਨਨ ਬ੍ਰਿੰਗਨ","ਮੈਂ ਤੁਹਾਡੇ ਲਈ ਕੀ ਲਿਆਵਾਂ?","What may I bring you?"],
+ ["Möchten Sie schon etwas trinken?","ਮੋਖ਼ਤਨ ਜ਼ੀ ਸ਼ੋਨ ਏਤਵਾਸ ਤ੍ਰਿੰਕਨ","ਪਹਿਲਾਂ ਕੁਝ ਪੀਣ ਨੂੰ ਲਿਆਵਾਂ?","Would you like something to drink already?"],
+ ["Haben Sie schon gewählt?","ਹਾਬਨ ਜ਼ੀ ਸ਼ੋਨ ਗੇ-ਵੈਲਟ","ਤੁਸੀਂ ਚੁਣ ਲਿਆ ਜੀ?","Have you chosen yet?"],
+ ["Möchten Sie eine Vorspeise?","ਮੋਖ਼ਤਨ ਜ਼ੀ ਆਈਨੇ ਫ਼ੋਰ-ਸ਼ਪਾਈਜ਼ੇ","ਸਟਾਰਟਰ ਲਵੋਗੇ?","Would you like a starter?"],
+ ["Wie scharf darf es sein – mild, mittel oder scharf?","ਵੀ ਸ਼ਾਰਫ਼ ਦਾਰਫ਼ ਏਸ ਜ਼ਾਈਨ – ਮਿਲਟ, ਮਿੱਟਲ ਓਡਰ ਸ਼ਾਰਫ਼","ਕਿੰਨਾ ਤਿੱਖਾ? ਹਲਕਾ, ਦਰਮਿਆਨਾ ਜਾਂ ਤੇਜ਼?","How spicy – mild, medium or hot?"],
+ ["Möchten Sie Reis oder Naan dazu?","ਮੋਖ਼ਤਨ ਜ਼ੀ ਰਾਈਸ ਓਡਰ ਨਾਨ ਦਾ-ਤਸੂ","ਨਾਲ ਚੌਲ ਲਓਗੇ ਜਾਂ ਨਾਨ?","Would you like rice or naan with it?"],
+ ["Sonst noch etwas?","ਜ਼ੋਨਸਟ ਨੋਖ਼ ਏਤਵਾਸ","ਹੋਰ ਕੁਝ ਜੀ?","Anything else?"],
+ ["Ich wiederhole kurz Ihre Bestellung.","ਇਖ਼ ਵੀਡਰ-ਹੋਲੇ ਕੁਰਤਸ ਈਰੇ ਬੇ-ਸ਼ਟੈਲੁੰਗ","ਮੈਂ ਤੁਹਾਡਾ ਆਰਡਰ ਦੁਬਾਰਾ ਦੱਸਦਾ ਹਾਂ।","Let me quickly repeat your order."],
+ ["Das dauert etwa fünfzehn Minuten.","ਦਾਸ ਦਾਊਅਰਟ ਏਤਵਾ ਫ਼ਿਊਨਫ਼-ਤਸੇਨ ਮਿ-ਨੂਟਨ","ਲਗਭਗ ਪੰਦਰਾਂ ਮਿੰਟ ਲੱਗਣਗੇ।","That takes about fifteen minutes."]
+]},
+
+{id:"k3",chip:"03 Empfehlen",de:"Empfehlen & erklären",
+ pa:"ਖਾਣਾ ਸਮਝਾਉਣਾ ਤੇ ਸੁਝਾਅ ਦੇਣਾ",en:"Recommending & explaining dishes",
+ mpa:"ਐਲਰਜੀ ਦਾ ਸਵਾਲ ਹਮੇਸ਼ਾ ਆਪ ਪੁੱਛੋ — ਇਹ ਕਾਨੂੰਨ ਵੀ ਹੈ ਤੇ ਭਰੋਸਾ ਵੀ ਬਣਦਾ ਹੈ।",
+ men:"Always ask about allergies yourself. It is the law and it builds trust.",
+ s:[
+ ["Darf ich Ihnen etwas empfehlen?","ਦਾਰਫ਼ ਇਖ਼ ਈਨਨ ਏਤਵਾਸ ਏਮਪ-ਫ਼ੇਲਨ","ਮੈਂ ਕੁਝ ਸੁਝਾਅ ਦੇਵਾਂ?","May I recommend something to you?"],
+ ["Das ist unser Klassiker.","ਦਾਸ ਇਸਟ ਉਨਜ਼ਰ ਕਲਾ-ਸਿਕਰ","ਇਹ ਸਾਡੀ ਸਭ ਤੋਂ ਮਸ਼ਹੂਰ ਡਿਸ਼ ਹੈ।","That is our classic."],
+ ["Das ist mild, aber sehr aromatisch.","ਦਾਸ ਇਸਟ ਮਿਲਟ, ਆਬਰ ਜ਼ੇਅਰ ਆ-ਰੋ-ਮਾਟਿਸ਼","ਇਹ ਹਲਕਾ ਹੈ, ਪਰ ਬਹੁਤ ਖ਼ੁਸ਼ਬੂਦਾਰ।","It is mild, but very aromatic."],
+ ["Haben Sie eine Allergie?","ਹਾਬਨ ਜ਼ੀ ਆਈਨੇ ਆ-ਲੈਰ-ਗੀ","ਕੀ ਤੁਹਾਨੂੰ ਕੋਈ ਐਲਰਜੀ ਹੈ?","Do you have an allergy?"],
+ ["Es enthält Nüsse, Milch und Gluten.","ਏਸ ਏਂਟ-ਹੈਲਟ ਨਿਊਸੇ, ਮਿਲਖ਼ ਉਂਟ ਗਲੂਟਨ","ਇਸ ਵਿੱਚ ਗਿਰੀਆਂ, ਦੁੱਧ ਤੇ ਗਲੂਟਨ ਹੈ।","It contains nuts, milk and gluten."],
+ ["Wir können das auch ohne Zwiebeln machen.","ਵੀਅਰ ਕੋਨਨ ਦਾਸ ਆਊਖ਼ ਓਨੇ ਤਸਵੀਬਲਨ ਮਾਖ਼ਨ","ਅਸੀਂ ਇਹ ਬਿਨਾਂ ਪਿਆਜ਼ ਦੇ ਵੀ ਬਣਾ ਸਕਦੇ ਹਾਂ।","We can also make it without onions."],
+ ["Das Gericht ist vegetarisch.","ਦਾਸ ਗੇ-ਰਿਖ਼ਟ ਇਸਟ ਵੇ-ਗੇ-ਟਾਰਿਸ਼","ਇਹ ਡਿਸ਼ ਸ਼ਾਕਾਹਾਰੀ ਹੈ।","This dish is vegetarian."],
+ ["Dazu passt sehr gut ein Mango Lassi.","ਦਾ-ਤਸੂ ਪਾਸਟ ਜ਼ੇਅਰ ਗੂਟ ਆਈਨ ਮਾਂਗੋ ਲੱਸੀ","ਇਸ ਨਾਲ ਮੈਂਗੋ ਲੱਸੀ ਬਹੁਤ ਵਧੀਆ ਲੱਗਦੀ ਹੈ।","A mango lassi goes very well with that."],
+ ["Das ist frisch und hausgemacht.","ਦਾਸ ਇਸਟ ਫ਼੍ਰਿਸ਼ ਉਂਟ ਹਾਊਸ-ਗੇ-ਮਾਖ਼ਟ","ਇਹ ਤਾਜ਼ਾ ਤੇ ਘਰ ਦਾ ਬਣਿਆ ਹੈ।","It is fresh and homemade."]
+]},
+
+{id:"k4",chip:"04 Servieren",de:"Servieren & nachfragen",
+ pa:"ਖਾਣਾ ਦੇਣਾ ਤੇ ਹਾਲ ਪੁੱਛਣਾ",en:"Serving & checking back",
+ mpa:"ਖਾਣਾ ਦੇਣ ਤੋਂ ੨ ਮਿੰਟ ਬਾਅਦ ਇੱਕ ਵਾਰ ਜ਼ਰੂਰ ਪੁੱਛੋ ਕਿ ਸਭ ਠੀਕ ਹੈ।",
+ men:"Two minutes after serving, always check back once that everything is fine.",
+ s:[
+ ["So, einmal Butter Chicken – guten Appetit!","ਜ਼ੋ, ਆਈਨਮਾਲ ਬਟਰ ਚਿਕਨ – ਗੂਟਨ ਆ-ਪੇ-ਟੀਟ","ਲਓ ਜੀ, ਬਟਰ ਚਿਕਨ – ਖਾਓ ਜੀ!","Here we go, one butter chicken – enjoy your meal!"],
+ ["Vorsicht bitte, der Teller ist heiß.","ਫ਼ੋਰ-ਜ਼ਿਖ਼ਟ ਬਿੱਟੇ, ਦੇਅਰ ਟੈਲਰ ਇਸਟ ਹਾਈਸ","ਧਿਆਨ ਨਾਲ, ਪਲੇਟ ਗਰਮ ਹੈ।","Careful please, the plate is hot."],
+ ["Ist alles in Ordnung bei Ihnen?","ਇਸਟ ਆਲੇਸ ਇਨ ਓਰਡ-ਨੁੰਗ ਬਾਈ ਈਨਨ","ਸਭ ਠੀਕ ਹੈ ਜੀ?","Is everything alright with you?"],
+ ["Hat es Ihnen geschmeckt?","ਹਾਟ ਏਸ ਈਨਨ ਗੇ-ਸ਼ਮੈਕਟ","ਸੁਆਦ ਆਇਆ ਜੀ?","Did you enjoy it?"],
+ ["Darf ich Ihnen noch Wasser nachfüllen?","ਦਾਰਫ਼ ਇਖ਼ ਈਨਨ ਨੋਖ਼ ਵਾਸਰ ਨਾਖ਼-ਫ਼ਿਊਲਨ","ਪਾਣੀ ਹੋਰ ਪਾਵਾਂ ਜੀ?","May I refill your water?"],
+ ["Darf ich das schon abräumen?","ਦਾਰਫ਼ ਇਖ਼ ਦਾਸ ਸ਼ੋਨ ਆਪ-ਰੌਏਮਨ","ਮੈਂ ਇਹ ਚੁੱਕ ਲਵਾਂ ਜੀ?","May I clear this away already?"],
+ ["Möchten Sie noch eine Nachspeise?","ਮੋਖ਼ਤਨ ਜ਼ੀ ਨੋਖ਼ ਆਈਨੇ ਨਾਖ਼-ਸ਼ਪਾਈਜ਼ੇ","ਮਿੱਠਾ ਲਵੋਗੇ ਜੀ?","Would you like a dessert as well?"],
+ ["Lassen Sie sich Zeit, kein Stress.","ਲਾਸਨ ਜ਼ੀ ਜ਼ਿਖ਼ ਤਸਾਈਟ, ਕਾਈਨ ਸ਼ਟ੍ਰੈਸ","ਅਰਾਮ ਨਾਲ ਜੀ, ਕੋਈ ਜਲਦੀ ਨਹੀਂ।","Take your time, no rush."]
+]},
+
+{id:"k5",chip:"05 Probleme",de:"Probleme freundlich lösen",
+ pa:"ਸ਼ਿਕਾਇਤ ਨੂੰ ਸ਼ਾਂਤੀ ਨਾਲ ਹੱਲ ਕਰਨਾ",en:"Solving problems politely",
+ mpa:"ਕਦੇ ਵੀ ਬਹਿਸ ਨਾ ਕਰੋ। ਪਹਿਲਾਂ ਮਾਫ਼ੀ, ਫਿਰ ਹੱਲ। ਨਾਰਾਜ਼ ਗਾਹਕ ਜਿਹੜਾ ਖ਼ੁਸ਼ ਹੋ ਕੇ ਜਾਵੇ — ਉਹੀ ਵਾਪਸ ਆਉਂਦਾ ਹੈ।",
+ men:"Never argue. Apologise first, then fix it. An unhappy guest who leaves happy is the one who comes back.",
+ s:[
+ ["Das tut mir sehr leid.","ਦਾਸ ਟੂਟ ਮੀਅਰ ਜ਼ੇਅਰ ਲਾਈਟ","ਮੈਨੂੰ ਬਹੁਤ ਅਫ਼ਸੋਸ ਹੈ।","I am very sorry."],
+ ["Danke, dass Sie mir das sagen.","ਦਾਂਕੇ, ਦਾਸ ਜ਼ੀ ਮੀਅਰ ਦਾਸ ਜ਼ਾਗਨ","ਸ਼ੁਕਰੀਆ ਜੋ ਤੁਸੀਂ ਦੱਸਿਆ।","Thank you for telling me."],
+ ["Ich kümmere mich sofort darum.","ਇਖ਼ ਕਿਊਮਰੇ ਮਿਖ਼ ਜ਼ੋ-ਫ਼ੋਰਟ ਦਾ-ਰੁਮ","ਮੈਂ ਹੁਣੇ ਇਸ ਦਾ ਹੱਲ ਕਰਦਾ ਹਾਂ।","I will take care of it right away."],
+ ["Ich bringe Ihnen gerne einen neuen Teller.","ਇਖ਼ ਬ੍ਰਿੰਗੇ ਈਨਨ ਗੈਰਨੇ ਆਈਨਨ ਨੌਏਨ ਟੈਲਰ","ਮੈਂ ਤੁਹਾਨੂੰ ਨਵੀਂ ਪਲੇਟ ਲਿਆਉਂਦਾ ਹਾਂ।","I will gladly bring you a new plate."],
+ ["Darf ich Ihnen das Gericht austauschen?","ਦਾਰਫ਼ ਇਖ਼ ਈਨਨ ਦਾਸ ਗੇ-ਰਿਖ਼ਟ ਆਊਸ-ਟਾਊਸ਼ਨ","ਮੈਂ ਡਿਸ਼ ਬਦਲ ਦੇਵਾਂ ਜੀ?","May I exchange the dish for you?"],
+ ["Entschuldigen Sie bitte die Wartezeit.","ਏਂਟ-ਸ਼ੁਲ-ਡਿਗਨ ਜ਼ੀ ਬਿੱਟੇ ਦੀ ਵਾਰਟੇ-ਤਸਾਈਟ","ਇੰਤਜ਼ਾਰ ਲਈ ਮਾਫ਼ੀ ਜੀ।","Please excuse the waiting time."],
+ ["Das geht selbstverständlich auf uns.","ਦਾਸ ਗੇਟ ਜ਼ੈਲਪਸਟ-ਫ਼ੈਰ-ਸ਼ਟੈਂਟ-ਲਿਖ਼ ਆਊਫ਼ ਉਨਸ","ਇਹ ਬਿਲਕੁਲ ਸਾਡੇ ਵੱਲੋਂ ਹੈ (ਮੁਫ਼ਤ)।","That is on us, of course."],
+ ["Wir machen das wieder gut.","ਵੀਅਰ ਮਾਖ਼ਨ ਦਾਸ ਵੀਡਰ ਗੂਟ","ਅਸੀਂ ਇਹ ਠੀਕ ਕਰ ਦੇਵਾਂਗੇ।","We will make it right again."],
+ ["Einen Moment, ich hole den Chef.","ਆਈਨਨ ਮੋ-ਮੈਂਟ, ਇਖ਼ ਹੋਲੇ ਦੇਨ ਸ਼ੈਫ਼","ਇੱਕ ਮਿੰਟ, ਮੈਂ ਮੈਨੇਜਰ ਨੂੰ ਬੁਲਾਉਂਦਾ ਹਾਂ।","One moment, I will get the manager."]
+]},
+
+{id:"k6",chip:"06 Bezahlen",de:"Bezahlen & verabschieden",
+ pa:"ਬਿੱਲ ਤੇ ਵਿਦਾਈ",en:"Paying & saying goodbye",
+ mpa:"ਆਖ਼ਰੀ ੩੦ ਸਕਿੰਟ ਯਾਦ ਰਹਿੰਦੇ ਨੇ। ਮੁਸਕਰਾ ਕੇ ਵਿਦਾ ਕਰੋ।",
+ men:"The last 30 seconds are what guests remember. Send them off with a smile.",
+ s:[
+ ["Zahlen Sie zusammen oder getrennt?","ਤਸਾਲਨ ਜ਼ੀ ਤਸੂ-ਜ਼ਾਮਨ ਓਡਰ ਗੇ-ਤ੍ਰੈਂਟ","ਇਕੱਠੇ ਦਿਓਗੇ ਜਾਂ ਵੱਖ-ਵੱਖ?","Are you paying together or separately?"],
+ ["Das macht vierunddreißig Euro fünfzig.","ਦਾਸ ਮਾਖ਼ਟ ਫ਼ੀਅਰ-ਉਂਟ-ਦ੍ਰਾਈਸਿਖ਼ ਓਏਰੋ ਫ਼ਿਊਨਫ਼-ਤਸਿਖ਼","ਚੌਂਤੀ ਯੂਰੋ ਪੰਜਾਹ ਹੋਏ ਜੀ।","That comes to thirty-four euros fifty."],
+ ["Bar oder mit Karte?","ਬਾਰ ਓਡਰ ਮਿਟ ਕਾਰਟੇ","ਨਕਦ ਜਾਂ ਕਾਰਡ?","Cash or by card?"],
+ ["Bitte einmal die PIN eingeben.","ਬਿੱਟੇ ਆਈਨਮਾਲ ਦੀ ਪਿਨ ਆਈਨ-ਗੇਬਨ","ਪਿੰਨ ਪਾ ਦਿਓ ਜੀ।","Please enter your PIN."],
+ ["Möchten Sie einen Beleg?","ਮੋਖ਼ਤਨ ਜ਼ੀ ਆਈਨਨ ਬੇ-ਲੇਕ","ਰਸੀਦ ਚਾਹੀਦੀ ਹੈ ਜੀ?","Would you like a receipt?"],
+ ["Vielen Dank, das ist sehr nett von Ihnen!","ਫ਼ੀਲਨ ਦਾਂਕ, ਦਾਸ ਇਸਟ ਜ਼ੇਅਰ ਨੈੱਟ ਫ਼ੋਨ ਈਨਨ","ਬਹੁਤ ਸ਼ੁਕਰੀਆ, ਤੁਸੀਂ ਬਹੁਤ ਚੰਗੇ ਹੋ! (ਟਿੱਪ ਲਈ)","Thank you, that is very kind of you! (for a tip)"],
+ ["Auf Wiedersehen und bis bald!","ਆਊਫ਼ ਵੀਡਰ-ਜ਼ੇਨ ਉਂਟ ਬਿਸ ਬਾਲਟ","ਰੱਬ ਰਾਖਾ, ਫਿਰ ਮਿਲਾਂਗੇ!","Goodbye and see you soon!"],
+ ["Kommen Sie gut nach Hause!","ਕੋਮਨ ਜ਼ੀ ਗੂਟ ਨਾਖ਼ ਹਾਊਜ਼ੇ","ਘਰ ਠੀਕ ਪਹੁੰਚ ਜਾਓ ਜੀ!","Get home safely!"]
+]},
+
+{id:"k7",chip:"07 Telefon",de:"Telefon & Reservierung",
+ pa:"ਫ਼ੋਨ ਤੇ ਬੁਕਿੰਗ",en:"Phone & reservations",
+ mpa:"ਫ਼ੋਨ ਤੇ ਹੌਲੀ ਤੇ ਉੱਚੀ ਬੋਲੋ। ਨਾਂ ਤੇ ਨੰਬਰ ਹਮੇਸ਼ਾ ਦੁਹਰਾ ਕੇ ਪੱਕਾ ਕਰੋ।",
+ men:"On the phone speak slowly and clearly. Always repeat the name and number back.",
+ s:[
+ ["eatDeSi, Sidhu am Apparat, guten Tag!","ਈਟ-ਡੀਸੀ, ਸਿੱਧੂ ਆਮ ਆ-ਪਾ-ਰਾਟ, ਗੂਟਨ ਟਾਕ","eatDeSi, ਸਿੱਧੂ ਬੋਲ ਰਿਹਾ ਹਾਂ, ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ!","eatDeSi, Sidhu speaking, good day!"],
+ ["Wie kann ich Ihnen helfen?","ਵੀ ਕਾਨ ਇਖ਼ ਈਨਨ ਹੈਲਫ਼ਨ","ਮੈਂ ਕੀ ਮਦਦ ਕਰ ਸਕਦਾ ਹਾਂ?","How can I help you?"],
+ ["Für wann möchten Sie reservieren?","ਫ਼ਿਊਰ ਵਾਨ ਮੋਖ਼ਤਨ ਜ਼ੀ ਰੇ-ਜ਼ੈਰ-ਵੀਰਨ","ਕਿਸ ਦਿਨ ਤੇ ਕਿੰਨੇ ਵਜੇ ਦੀ ਬੁਕਿੰਗ?","For when would you like to reserve?"],
+ ["Auf welchen Namen, bitte?","ਆਊਫ਼ ਵੈਲਖ਼ਨ ਨਾਮਨ, ਬਿੱਟੇ","ਕਿਸ ਨਾਂ ਤੇ ਜੀ?","Under which name, please?"],
+ ["Könnten Sie das bitte buchstabieren?","ਕੋਨਟਨ ਜ਼ੀ ਦਾਸ ਬਿੱਟੇ ਬੂਖ਼-ਸ਼ਟਾ-ਬੀਰਨ","ਸਪੈਲਿੰਗ ਦੱਸ ਦਿਓ ਜੀ?","Could you spell that, please?"],
+ ["Wie ist Ihre Telefonnummer?","ਵੀ ਇਸਟ ਈਰੇ ਟੇ-ਲੇ-ਫ਼ੋਨ-ਨੁਮਰ","ਤੁਹਾਡਾ ਨੰਬਰ ਕੀ ਹੈ?","What is your phone number?"],
+ ["Leider sind wir zu der Zeit ausgebucht.","ਲਾਈਡਰ ਜ਼ਿੰਟ ਵੀਅਰ ਤਸੂ ਦੇਅਰ ਤਸਾਈਟ ਆਊਸ-ਗੇ-ਬੂਖ਼ਟ","ਮਾਫ਼ ਕਰਨਾ, ਉਸ ਵੇਲੇ ਅਸੀਂ ਪੂਰੇ ਭਰੇ ਹਾਂ।","Unfortunately we are fully booked at that time."],
+ ["Dienstags haben wir Ruhetag.","ਦੀਨਸ-ਟਾਕਸ ਹਾਬਨ ਵੀਅਰ ਰੂਏ-ਟਾਕ","ਮੰਗਲਵਾਰ ਨੂੰ ਛੁੱਟੀ ਹੁੰਦੀ ਹੈ।","We are closed on Tuesdays."],
+ ["Ich habe den Tisch für Sie eingetragen.","ਇਖ਼ ਹਾਬੇ ਦੇਨ ਟਿਸ਼ ਫ਼ਿਊਰ ਜ਼ੀ ਆਈਨ-ਗੇ-ਤ੍ਰਾਗਨ","ਮੈਂ ਤੁਹਾਡਾ ਮੇਜ਼ ਲਿਖ ਲਿਆ ਹੈ।","I have entered the table for you."],
+ ["Ich habe es notiert – bis dann!","ਇਖ਼ ਹਾਬੇ ਏਸ ਨੋ-ਟੀਅਰਟ – ਬਿਸ ਦਾਨ","ਮੈਂ ਲਿਖ ਲਿਆ – ਫਿਰ ਮਿਲਾਂਗੇ!","I have noted it down – see you then!"]
+]},
+
+{id:"k7b",chip:"08 Tel-Bestellung",de:"Telefonisch bestellen: Abholung & Lieferung",
+ pa:"ਫ਼ੋਨ ਤੇ ਆਰਡਰ — ਲੈਣ ਆਉਣਾ ਜਾਂ ਡਿਲੀਵਰੀ",en:"Phone orders: pick-up & delivery",
+ mpa:"ਫ਼ੋਨ ਤੇ ਹਮੇਸ਼ਾ ਲਿਖੋ, ਯਾਦ ਨਾ ਰੱਖੋ। ਅੰਤ ਵਿੱਚ ਪੂਰਾ ਆਰਡਰ, ਪਤਾ ਤੇ ਸਮਾਂ ਦੁਹਰਾ ਕੇ ਸੁਣਾਓ।",
+ men:"On the phone always write it down, never rely on memory. At the end read back the full order, address and time.",
+ s:[
+ ["Möchten Sie abholen oder sollen wir liefern?","ਮੋਖ਼ਤਨ ਜ਼ੀ ਆਪ-ਹੋਲਨ ਓਡਰ ਜ਼ੋਲਨ ਵੀਅਰ ਲੀਫ਼ਰਨ","ਖ਼ੁਦ ਲੈਣ ਆਓਗੇ ਜਾਂ ਡਿਲੀਵਰੀ ਕਰੀਏ?","Would you like to pick up or shall we deliver?"],
+ ["Sagen Sie mir bitte Ihre Bestellung, ich schreibe mit.","ਜ਼ਾਗਨ ਜ਼ੀ ਮੀਅਰ ਬਿੱਟੇ ਈਰੇ ਬੇ-ਸ਼ਟੈਲੁੰਗ, ਇਖ਼ ਸ਼੍ਰਾਈਬੇ ਮਿਟ","ਆਪਣਾ ਆਰਡਰ ਦੱਸੋ ਜੀ, ਮੈਂ ਲਿਖ ਰਿਹਾ ਹਾਂ।","Please tell me your order, I am writing it down."],
+ ["Wie ist Ihre Adresse, bitte?","ਵੀ ਇਸਟ ਈਰੇ ਆ-ਡ੍ਰੈਸੇ, ਬਿੱਟੇ","ਤੁਹਾਡਾ ਪਤਾ ਕੀ ਹੈ ਜੀ?","What is your address, please?"],
+ ["Straße, Hausnummer und Postleitzahl, bitte.","ਸ਼ਟ੍ਰਾਸੇ, ਹਾਊਸ-ਨੁਮਰ ਉਂਟ ਪੋਸਟ-ਲਾਈਟ-ਤਸਾਲ, ਬਿੱਟੇ","ਗਲੀ, ਘਰ ਨੰਬਰ ਤੇ ਪੋਸਟ ਕੋਡ ਦੱਸੋ ਜੀ।","Street, house number and postcode, please."],
+ ["In welchem Stock wohnen Sie?","ਇਨ ਵੈਲਖ਼ਮ ਸ਼ਟੋਕ ਵੋਨਨ ਜ਼ੀ","ਤੁਸੀਂ ਕਿਹੜੀ ਮੰਜ਼ਿਲ ਤੇ ਰਹਿੰਦੇ ਹੋ?","Which floor do you live on?"],
+ ["Der Mindestbestellwert für Lieferung ist zwanzig Euro.","ਦੇਅਰ ਮਿੰਡਸਟ-ਬੇ-ਸ਼ਟੈਲ-ਵੈਰਟ ਫ਼ਿਊਰ ਲੀਫ਼ੇ-ਰੁੰਗ ਇਸਟ ਤਸਵਾਨ-ਤਸਿਖ਼ ਓਏਰੋ","ਡਿਲੀਵਰੀ ਲਈ ਘੱਟੋ-ਘੱਟ ਵੀਹ ਯੂਰੋ ਦਾ ਆਰਡਰ ਚਾਹੀਦਾ ਹੈ।","The minimum order for delivery is twenty euros."],
+ ["Die Lieferung dauert etwa vierzig Minuten.","ਦੀ ਲੀਫ਼ੇ-ਰੁੰਗ ਦਾਊਅਰਟ ਏਤਵਾ ਫ਼ੀਅਰ-ਤਸਿਖ਼ ਮਿ-ਨੂਟਨ","ਡਿਲੀਵਰੀ ਵਿੱਚ ਲਗਭਗ ਚਾਲੀ ਮਿੰਟ ਲੱਗਣਗੇ।","Delivery takes about forty minutes."],
+ ["Sie können in dreißig Minuten abholen.","ਜ਼ੀ ਕੋਨਨ ਇਨ ਦ੍ਰਾਈ-ਸਿਖ਼ ਮਿ-ਨੂਟਨ ਆਪ-ਹੋਲਨ","ਤੁਸੀਂ ਤੀਹ ਮਿੰਟ ਬਾਅਦ ਲੈ ਸਕਦੇ ਹੋ।","You can pick it up in thirty minutes."],
+ ["Zahlen Sie bar oder mit Karte an der Tür?","ਤਸਾਲਨ ਜ਼ੀ ਬਾਰ ਓਡਰ ਮਿਟ ਕਾਰਟੇ ਆਨ ਦੇਅਰ ਟਿਊਰ","ਦਰਵਾਜ਼ੇ ਤੇ ਨਕਦ ਦਿਓਗੇ ਜਾਂ ਕਾਰਡ?","Will you pay cash or by card at the door?"],
+ ["Ich lese Ihre Bestellung noch einmal vor.","ਇਖ਼ ਲੇਜ਼ੇ ਈਰੇ ਬੇ-ਸ਼ਟੈਲੁੰਗ ਨੋਖ਼ ਆਈਨਮਾਲ ਫ਼ੋਰ","ਮੈਂ ਤੁਹਾਡਾ ਪੂਰਾ ਆਰਡਰ ਦੁਬਾਰਾ ਪੜ੍ਹ ਕੇ ਸੁਣਾਉਂਦਾ ਹਾਂ।","Let me read your order back to you once more."]
+]},
+
+{id:"k7c",chip:"09 Nicht verstanden",de:"Nicht verstanden? Die Rettungssätze",
+ pa:"ਸਮਝ ਨਾ ਆਵੇ ਤਾਂ — ਬਚਾਅ ਵਾਲੇ ਵਾਕ",en:"Did not understand? The rescue sentences",
+ mpa:"ਸਭ ਤੋਂ ਜ਼ਰੂਰੀ ਕਾਂਡ। ਕਦੇ ਸਿਰਫ਼ „Ich weiß nicht“ ਨਾ ਕਹੋ — ਹਮੇਸ਼ਾ ਨਾਲ ਦੱਸੋ ਕਿ ਅੱਗੇ ਕੀ ਹੋਵੇਗਾ। ਨੰਬਰ ਲਓ ਤੇ ਕਹੋ ਕਿ ਬੇਟ੍ਰੀਬਸਲਾਈਟਰ ਵਾਪਸ ਫ਼ੋਨ ਕਰੇਗਾ। ਇਹ ਕਮਜ਼ੋਰੀ ਨਹੀਂ — ਇਹੀ ਪ੍ਰੋਫ਼ੈਸ਼ਨਲ ਤਰੀਕਾ ਹੈ।",
+ men:"The most important chapter. Never just say „Ich weiß nicht“ — always say what happens next. Take the number and promise a call back from the manager. That is not weakness, that is professional.",
+ s:[
+ ["Entschuldigung, das habe ich leider nicht verstanden.","ਏਂਟ-ਸ਼ੁਲ-ਡਿ-ਗੁੰਗ, ਦਾਸ ਹਾਬੇ ਇਖ਼ ਲਾਈਡਰ ਨਿਖ਼ਟ ਫ਼ੈਰ-ਸ਼ਟਾਂਡਨ","ਮਾਫ਼ ਕਰਨਾ, ਮੈਨੂੰ ਇਹ ਸਮਝ ਨਹੀਂ ਆਇਆ।","Sorry, I am afraid I did not understand that."],
+ ["Könnten Sie bitte etwas langsamer sprechen?","ਕੋਨਟਨ ਜ਼ੀ ਬਿੱਟੇ ਏਤਵਾਸ ਲਾਂਗ-ਜ਼ਾਮਰ ਸ਼ਪ੍ਰੈਖ਼ਨ","ਕੀ ਤੁਸੀਂ ਥੋੜ੍ਹਾ ਹੌਲੀ ਬੋਲ ਸਕਦੇ ਹੋ ਜੀ?","Could you please speak a bit more slowly?"],
+ ["Könnten Sie das bitte noch einmal wiederholen?","ਕੋਨਟਨ ਜ਼ੀ ਦਾਸ ਬਿੱਟੇ ਨੋਖ਼ ਆਈਨਮਾਲ ਵੀਡਰ-ਹੋਲਨ","ਕੀ ਤੁਸੀਂ ਇੱਕ ਵਾਰ ਹੋਰ ਦੱਸ ਸਕਦੇ ਹੋ ਜੀ?","Could you please repeat that once more?"],
+ ["Wie meinen Sie das genau?","ਵੀ ਮਾਈਨਨ ਜ਼ੀ ਦਾਸ ਗੇ-ਨਾਊ","ਤੁਹਾਡਾ ਮਤਲਬ ਬਿਲਕੁਲ ਕੀ ਹੈ ਜੀ?","What exactly do you mean by that?"],
+ ["Mein Deutsch ist noch nicht perfekt – bitte haben Sie einen Moment Geduld.","ਮਾਈਨ ਡੌਏਚ ਇਸਟ ਨੋਖ਼ ਨਿਖ਼ਟ ਪੈਰ-ਫ਼ੈਕਟ – ਬਿੱਟੇ ਹਾਬਨ ਜ਼ੀ ਆਈਨਨ ਮੋ-ਮੈਂਟ ਗੇ-ਡੁਲਟ","ਮੇਰੀ ਜਰਮਨ ਅਜੇ ਪੂਰੀ ਨਹੀਂ – ਥੋੜ੍ਹਾ ਸਬਰ ਕਰੋ ਜੀ।","My German is not perfect yet – please bear with me a moment."],
+ ["Einen Moment bitte, ich frage kurz nach.","ਆਈਨਨ ਮੋ-ਮੈਂਟ ਬਿੱਟੇ, ਇਖ਼ ਫ਼੍ਰਾਗੇ ਕੁਰਤਸ ਨਾਖ਼","ਇੱਕ ਮਿੰਟ ਜੀ, ਮੈਂ ਪੁੱਛ ਕੇ ਦੱਸਦਾ ਹਾਂ।","One moment please, let me just check."],
+ ["Da bin ich mir nicht sicher – ich möchte Ihnen nichts Falsches sagen.","ਦਾ ਬਿਨ ਇਖ਼ ਮੀਅਰ ਨਿਖ਼ਟ ਜ਼ਿਖ਼ਰ – ਇਖ਼ ਮੋਖ਼ਤੇ ਈਨਨ ਨਿਖ਼ਟਸ ਫ਼ਾਲਸ਼ੇਸ ਜ਼ਾਗਨ","ਮੈਨੂੰ ਪੱਕਾ ਪਤਾ ਨਹੀਂ – ਮੈਂ ਤੁਹਾਨੂੰ ਗਲਤ ਨਹੀਂ ਦੱਸਣਾ ਚਾਹੁੰਦਾ।","I am not sure about that – I do not want to tell you anything wrong."],
+ ["Der Betriebsleiter ruft Sie gerne zurück.","ਦੇਅਰ ਬੇ-ਟ੍ਰੀਬਸ-ਲਾਈਟਰ ਰੂਫ਼ਟ ਜ਼ੀ ਗੈਰਨੇ ਤਸੂ-ਰਿਊਕ","ਸਾਡਾ ਮੈਨੇਜਰ ਤੁਹਾਨੂੰ ਖ਼ੁਸ਼ੀ ਨਾਲ ਵਾਪਸ ਫ਼ੋਨ ਕਰੇਗਾ।","The manager will gladly call you back."],
+ ["Darf ich Ihren Namen und Ihre Nummer notieren?","ਦਾਰਫ਼ ਇਖ਼ ਈਰਨ ਨਾਮਨ ਉਂਟ ਈਰੇ ਨੁਮਰ ਨੋ-ਟੀਰਨ","ਮੈਂ ਤੁਹਾਡਾ ਨਾਂ ਤੇ ਨੰਬਰ ਲਿਖ ਲਵਾਂ ਜੀ?","May I take down your name and number?"],
+ ["Er meldet sich innerhalb einer Stunde bei Ihnen.","ਏਅਰ ਮੈਲਡਟ ਜ਼ਿਖ਼ ਇਨਰ-ਹਾਲਬ ਆਈਨਰ ਸ਼ਟੁੰਡੇ ਬਾਈ ਈਨਨ","ਉਹ ਇੱਕ ਘੰਟੇ ਦੇ ਅੰਦਰ ਤੁਹਾਨੂੰ ਫ਼ੋਨ ਕਰੇਗਾ।","He will get back to you within an hour."],
+ ["Wann erreichen wir Sie am besten?","ਵਾਨ ਏਅਰ-ਰਾਈਖ਼ਨ ਵੀਅਰ ਜ਼ੀ ਆਮ ਬੈਸਟਨ","ਤੁਹਾਨੂੰ ਕਿਸ ਵੇਲੇ ਫ਼ੋਨ ਕਰੀਏ?","When can we best reach you?"],
+ ["Ich gebe das sofort weiter. Vielen Dank für Ihre Geduld.","ਇਖ਼ ਗੇਬੇ ਦਾਸ ਜ਼ੋ-ਫ਼ੋਰਟ ਵਾਈਟਰ। ਫ਼ੀਲਨ ਦਾਂਕ ਫ਼ਿਊਰ ਈਰੇ ਗੇ-ਡੁਲਟ","ਮੈਂ ਇਹ ਹੁਣੇ ਅੱਗੇ ਦੱਸ ਦਿੰਦਾ ਹਾਂ। ਸਬਰ ਲਈ ਸ਼ੁਕਰੀਆ।","I will pass that on right away. Thank you for your patience."]
+]},
+
+{id:"k8",chip:"10 Chef-Deutsch",de:"Chef-Deutsch: Amt, Lieferant, Team",
+ pa:"ਮਾਲਕ ਵਾਲੀ ਜਰਮਨ — ਦਫ਼ਤਰ, ਸਪਲਾਇਰ ਤੇ ਟੀਮ ਨਾਲ",en:"Owner German: offices, suppliers, team",
+ mpa:"ਦਫ਼ਤਰ ਨਾਲ ਹਮੇਸ਼ਾ ਕਹੋ: „Ich brauche das bitte schriftlich.“ ਲਿਖਤ ਵਿੱਚ ਹੋਵੇ ਤਾਂ ਸਬੂਤ ਰਹਿੰਦਾ ਹੈ।",
+ men:"With officials always say: „Ich brauche das bitte schriftlich.“ Written proof protects you.",
+ s:[
+ ["Können Sie mir bitte ein Angebot schicken?","ਕੋਨਨ ਜ਼ੀ ਮੀਅਰ ਬਿੱਟੇ ਆਈਨ ਆਨ-ਗੇ-ਬੋਟ ਸ਼ਿਕਨ","ਮੈਨੂੰ ਭਾਅ (ਆਫ਼ਰ) ਭੇਜ ਦਿਓ ਜੀ।","Could you please send me a quote?"],
+ ["Wann ist die nächste Lieferung?","ਵਾਨ ਇਸਟ ਦੀ ਨੈਖ਼ਸਟੇ ਲੀਫ਼ੇ-ਰੁੰਗ","ਅਗਲੀ ਡਿਲੀਵਰੀ ਕਦੋਂ ਹੈ?","When is the next delivery?"],
+ ["Die Rechnung stimmt leider nicht.","ਦੀ ਰੈਖ਼-ਨੁੰਗ ਸ਼ਟਿਮਟ ਲਾਈਡਰ ਨਿਖ਼ਟ","ਬਿੱਲ ਵਿੱਚ ਗਲਤੀ ਹੈ ਜੀ।","Unfortunately the invoice is not correct."],
+ ["Ich brauche das bitte schriftlich.","ਇਖ਼ ਬ੍ਰਾਊਖ਼ੇ ਦਾਸ ਬਿੱਟੇ ਸ਼੍ਰਿਫ਼ਟ-ਲਿਖ਼","ਮੈਨੂੰ ਇਹ ਲਿਖਤ ਵਿੱਚ ਚਾਹੀਦਾ ਹੈ।","I need that in writing, please."],
+ ["Können Sie mir das per E-Mail schicken?","ਕੋਨਨ ਜ਼ੀ ਮੀਅਰ ਦਾਸ ਪੈਰ ਈ-ਮੇਲ ਸ਼ਿਕਨ","ਈ-ਮੇਲ ਤੇ ਭੇਜ ਸਕਦੇ ਹੋ?","Can you send me that by email?"],
+ ["Bis wann läuft die Frist?","ਬਿਸ ਵਾਨ ਲੌਏਫ਼ਟ ਦੀ ਫ਼੍ਰਿਸਟ","ਆਖ਼ਰੀ ਤਾਰੀਖ਼ ਕਦੋਂ ਤੱਕ ਹੈ?","Until when does the deadline run?"],
+ ["Ich habe eine Frage zum Formular.","ਇਖ਼ ਹਾਬੇ ਆਈਨੇ ਫ਼੍ਰਾਗੇ ਤਸੁਮ ਫ਼ੋਰ-ਮੂ-ਲਾਰ","ਫਾਰਮ ਬਾਰੇ ਇੱਕ ਸਵਾਲ ਹੈ।","I have a question about the form."],
+ ["An wen kann ich mich da wenden?","ਆਨ ਵੇਨ ਕਾਨ ਇਖ਼ ਮਿਖ਼ ਦਾ ਵੈਂਡਨ","ਮੈਂ ਕਿਸ ਨਾਲ ਗੱਲ ਕਰਾਂ?","Who can I turn to about this?"],
+ ["Ich rufe Sie morgen zurück.","ਇਖ਼ ਰੂਫ਼ੇ ਜ਼ੀ ਮੋਰਗਨ ਤਸੂ-ਰਿਊਕ","ਮੈਂ ਕੱਲ੍ਹ ਫ਼ੋਨ ਕਰਦਾ ਹਾਂ।","I will call you back tomorrow."],
+ ["Vielen Dank für Ihre Hilfe.","ਫ਼ੀਲਨ ਦਾਂਕ ਫ਼ਿਊਰ ਈਰੇ ਹਿਲਫ਼ੇ","ਮਦਦ ਲਈ ਬਹੁਤ ਸ਼ੁਕਰੀਆ।","Thank you very much for your help."]
+]},
+
+{id:"k9",chip:"11 Zauberwörter",de:"Zauberwörter",
+ pa:"ਜਾਦੂ ਦੇ ਸ਼ਬਦ — ਇਹਨਾਂ ਨਾਲ ਹਰ ਵਾਕ ਨਰਮ ਹੋ ਜਾਂਦਾ ਹੈ",en:"Magic words — they soften every sentence",
+ mpa:"ਇਹ ੮ ਸ਼ਬਦ ਯਾਦ ਕਰ ਲਓ ਤੇ ਕਿਸੇ ਵੀ ਵਾਕ ਵਿੱਚ ਪਾ ਦਿਓ — ਤੁਰੰਤ ਨਿਮਰ ਲੱਗਦਾ ਹੈ।",
+ men:"Learn these 8 words and drop them into any sentence — you instantly sound polite.",
+ s:[
+ ["gerne","ਗੈਰਨੇ","ਖ਼ੁਸ਼ੀ ਨਾਲ — „Gerne!“ = „ਬਿਲਕੁਲ ਜੀ!“","gladly, with pleasure"],
+ ["selbstverständlich","ਜ਼ੈਲਪਸਟ-ਫ਼ੈਰ-ਸ਼ਟੈਂਟ-ਲਿਖ਼","ਬਿਲਕੁਲ, ਜ਼ਰੂਰ ਜੀ","of course, naturally"],
+ ["Darf ich …?","ਦਾਰਫ਼ ਇਖ਼","ਕੀ ਮੈਂ … ਕਰਾਂ? (ਬਹੁਤ ਨਿਮਰ)","May I …? (very polite)"],
+ ["Könnten Sie bitte …?","ਕੋਨਟਨ ਜ਼ੀ ਬਿੱਟੇ","ਕੀ ਤੁਸੀਂ … ਕਰ ਸਕਦੇ ਹੋ ਜੀ?","Could you please …?"],
+ ["Kein Problem!","ਕਾਈਨ ਪ੍ਰੋ-ਬਲੇਮ","ਕੋਈ ਗੱਲ ਨਹੀਂ!","No problem!"],
+ ["Sehr gerne!","ਜ਼ੇਅਰ ਗੈਰਨੇ","ਬਹੁਤ ਖ਼ੁਸ਼ੀ ਨਾਲ!","With great pleasure!"],
+ ["Alles klar!","ਆਲੇਸ ਕਲਾਰ","ਠੀਕ ਹੈ ਜੀ!","All clear, got it!"],
+ ["Einen schönen Tag noch!","ਆਈਨਨ ਸ਼ੋਨਨ ਟਾਕ ਨੋਖ਼","ਤੁਹਾਡਾ ਦਿਨ ਵਧੀਆ ਰਹੇ!","Have a nice day!"]
+]}
+];
+
+/* ══ TEXTE ══════════════════════════════════════════════ */
+const T={
+ pa:{
+  lede:"ਰੋਜ਼ ੫ ਵਾਕ। ਸਿਰਫ਼ ਉਹੀ ਜਿਹੜੇ ਰੈਸਟੋਰੈਂਟ ਵਿੱਚ ਸੱਚਮੁੱਚ ਬੋਲਣੇ ਪੈਂਦੇ ਨੇ। ਦਬਾਓ → <b>ਆ ਗਿਆ ✓</b>",
+  lern:"ਪੜ੍ਹੋ · ਦਬਾ ਕੇ ✓ ਲਾਓ। ਤੁਹਾਡੀ ਪ੍ਰਗਤੀ ਇਸੇ ਫ਼ੋਨ ਵਿੱਚ ਸੰਭਲ ਜਾਂਦੀ ਹੈ।",
+  uebe:"ਜਰਮਨ ਲੁਕ ਜਾਂਦੀ ਹੈ। ਪਹਿਲਾਂ ਆਪ ਸੋਚੋ, ਫਿਰ ਦਬਾ ਕੇ ਵੇਖੋ।",
+  tipp:"ਦਬਾਓ → ਜਰਮਨ ਵੇਖੋ",
+  tipp2:"ਦੁਬਾਰਾ ਦਬਾਓ → ✓ ਲੱਗ ਜਾਵੇਗਾ",
+  offen:"— ਬਾਕੀ", done:"✓ ਆ ਗਿਆ",
+  satz:"ਵਾਕ", tag:"ਦਿਨ",
+  pron:"ਬੋਲਣਾ", mean:"ਮਤਲਬ",
+  prev:"← ਪਿੱਛੇ", next:"ਅੱਗੇ →",
+  reset:"ਪ੍ਰਗਤੀ ਮਿਟਾਓ",
+  rules:[
+   "ਹਮੇਸ਼ਾ <b>„Sie“</b> ਬੋਲੋ, ਕਦੇ „du“ ਨਹੀਂ। ਗਾਹਕ ਨਾਲ „Sie“ = ਇੱਜ਼ਤ।",
+   "ਹਰ ਵਾਕ ਵਿੱਚ <b>„bitte“</b> ਤੇ <b>„gerne“</b> ਪਾ ਦਿਓ। ਇਹੀ ਦੋਸਤਾਨਾ ਬਣਾਉਂਦਾ ਹੈ।",
+   "ਹੌਲੀ ਬੋਲੋ। ਹੌਲੀ ਤੇ ਸਾਫ਼ &gt; ਤੇਜ਼ ਤੇ ਗਲਤ।",
+   "ਗਲਤੀ ਤੋਂ ਨਾ ਡਰੋ। ਗਾਹਕ ਕੋਸ਼ਿਸ਼ ਵੇਖਦਾ ਹੈ, ਗਰਾਮਰ ਨਹੀਂ।"
+  ]},
+ en:{
+  lede:"5 sentences a day. Only the ones you actually need on the floor. Tap → <b>I know it ✓</b>",
+  lern:"Read it, then tap to mark it ✓. Your progress is saved on this device.",
+  uebe:"The German is hidden. Try it yourself first, then tap to check.",
+  tipp:"Tap → show German",
+  tipp2:"Tap again → mark as known ✓",
+  offen:"— open", done:"✓ I KNOW IT",
+  satz:"Sentence", tag:"Day",
+  pron:"Say it like", mean:"Meaning",
+  prev:"← Back", next:"Next →",
+  reset:"Clear progress",
+  rules:[
+   "Always use <b>„Sie“</b>, never „du“. With guests, „Sie“ means respect.",
+   "Put <b>„bitte“</b> and <b>„gerne“</b> into every sentence. That is what sounds friendly.",
+   "Speak slowly. Slow and clear beats fast and wrong.",
+   "Do not fear mistakes. Guests notice the effort, not the grammar."
+  ]}
+};
+
+/* ══ LOGIK ══════════════════════════════════════════════ */
+const KEY="gastro-deutsch-v2";
+let done={},aktiv=0,modus="lernen",L="pa";
+const $=s=>document.querySelector(s);
+const gesamt=KURS.reduce((n,k)=>n+k.s.length,0);
+
+const store={
+ get(){try{return JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){return{}}},
+ set(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}},
+ clear(){try{localStorage.removeItem(KEY)}catch(e){}}
+};
+
+/* Startindex jedes Kapitels → für Tag-Berechnung (5 pro Tag) */
+const start=[];KURS.reduce((n,k,i)=>{start[i]=n;return n+k.s.length},0);
+
+function fertig(k){return k.s.filter((_,i)=>done[k.id+"-"+i]).length}
+function gur(el,on){el.classList.toggle("g",on)}
+
+function chipsZeichnen(){
+ const c=$("#chips");c.innerHTML="";
+ KURS.forEach((k,i)=>{
+  const b=document.createElement("button");
+  b.className="chip";b.setAttribute("aria-pressed",i===aktiv);
+  const f=fertig(k);
+  b.innerHTML=k.chip+(f===k.s.length?' <span class="dot">✓</span>':' <span class="dot">'+f+'/'+k.s.length+'</span>');
+  b.onclick=()=>{aktiv=i;zeichnen();window.scrollTo({top:0,behavior:"smooth"})};
+  c.appendChild(b);
+ });
+}
+
+function meterZeichnen(){
+ const n=Object.values(done).filter(Boolean).length;
+ $("#fill").style.width=(n/gesamt*100)+"%";
+ $("#num").textContent=n+" / "+gesamt;
+}
+
+function kapitelZeichnen(){
+ const k=KURS[aktiv],t=T[L],main=$("#main");
+ main.innerHTML="";
+
+ const tag1=Math.floor(start[aktiv]/5)+1, tag2=Math.floor((start[aktiv]+k.s.length-1)/5)+1;
+ const kop=document.createElement("div");kop.className="kap";
+ kop.innerHTML='<p class="kaptag">'+t.tag+" "+tag1+(tag2>tag1?"–"+tag2:"")+" · "+k.s.length+" "+t.satz+'</p>'+
+  "<h2>"+k.de+"</h2>"+
+  '<p class="sub'+(L==="pa"?" g":"")+'">'+(L==="pa"?k.pa:k.en)+"</p>";
+ main.appendChild(kop);
+
+ const m=document.createElement("div");
+ m.className="merk"+(L==="pa"?" g":"");
+ m.innerHTML="<b>Merke — </b>"+(L==="pa"?k.mpa:k.men);
+ main.appendChild(m);
+
+ k.s.forEach((z,i)=>{
+  const key=k.id+"-"+i,ist=!!done[key];
+  const b=document.createElement("button");
+  b.className="bon"+(ist?" done":"")+(modus==="uebe"?" uebe":"");
+  b.style.animationDelay=(i*32)+"ms";
+  b.innerHTML=
+   '<div class="bon-top"><span>'+String(start[aktiv]+i+1).padStart(2,"0")+"</span>"+
+   '<span class="stamp">'+(ist?t.done:t.offen)+"</span></div>"+
+   '<p class="de">'+z[0]+"</p>"+
+   '<p class="pron">'+z[1]+"</p>"+
+   '<div class="mean"><span class="tag">'+t.mean+'</span>'+
+   '<p class="pa">'+z[2]+"</p>"+
+   '<p class="en">'+z[3]+"</p></div>"+
+   (modus==="uebe"?'<p class="tipp">'+t.tipp+"</p>":"");
+  b.onclick=()=>{
+   if(modus==="uebe"&&!b.classList.contains("offen")){
+    b.classList.add("offen");
+    const p=b.querySelector(".tipp");if(p)p.textContent=t.tipp2;
+    return;
+   }
+   done[key]=!done[key];store.set(done);zeichnen();
+  };
+  main.appendChild(b);
+ });
+
+ $("#prev").disabled=aktiv===0;
+ $("#next").disabled=aktiv===KURS.length-1;
+ $("#prev").textContent=t.prev;
+ $("#next").textContent=t.next;
+}
+
+function textZeichnen(){
+ const t=T[L];
+ const lede=$("#lede");lede.innerHTML=t.lede;gur(lede,L==="pa");
+ const mh=$("#modehint");mh.innerHTML=(modus==="lernen"?t.lern:t.uebe);gur(mh,L==="pa");
+ const f=$("#foot");
+ f.className=(L==="pa"?"g":"");
+ f.innerHTML=t.rules.map((r,i)=>'<p class="rule" data-n="0'+(i+1)+'">'+r+"</p>").join("")+
+  '<button class="reset" id="reset">'+t.reset+"</button>"+
+  '<p class="sig">eatDeSi · Bad Wildungen — Team Kurs</p>';
+ $("#reset").onclick=()=>{done={};store.clear();zeichnen()};
+}
+
+function zeichnen(){textZeichnen();chipsZeichnen();meterZeichnen();kapitelZeichnen()}
+
+$("#lPa").onclick=()=>{L="pa";$("#lPa").setAttribute("aria-pressed",true);$("#lEn").setAttribute("aria-pressed",false);zeichnen()};
+$("#lEn").onclick=()=>{L="en";$("#lEn").setAttribute("aria-pressed",true);$("#lPa").setAttribute("aria-pressed",false);zeichnen()};
+$("#mLern").onclick=()=>{modus="lernen";$("#mLern").setAttribute("aria-pressed",true);$("#mUebe").setAttribute("aria-pressed",false);zeichnen()};
+$("#mUebe").onclick=()=>{modus="uebe";$("#mUebe").setAttribute("aria-pressed",true);$("#mLern").setAttribute("aria-pressed",false);zeichnen()};
+$("#prev").onclick=()=>{if(aktiv>0){aktiv--;zeichnen();window.scrollTo({top:0,behavior:"smooth"})}};
+$("#next").onclick=()=>{if(aktiv<KURS.length-1){aktiv++;zeichnen();window.scrollTo({top:0,behavior:"smooth"})}};
+
+done=store.get();
+zeichnen();
+</script>
+</body>
+</html>
